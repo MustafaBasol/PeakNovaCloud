@@ -7,7 +7,7 @@ import '@/components/blog-prose/blog-prose.css';
 
 export default function SingleBlogContent({ blog }) {
     if (blog.type === 'html') {
-        return <div className='blog-prose p-4 w-full md:w-5/6 mx-auto' dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(blog.html) }} />
+        return <div className='blog-prose w-full' dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(blog.html) }} />
     }
 
     const content = sanitizeBlogHtml(typeof blog.content === 'string' ? blog.content : '')
