@@ -1,3 +1,4 @@
+import { readLanguage } from '@/libs/language'
 import { NextResponse } from 'next/server'
 import {
      getBlogBySlugAndLanguage,
@@ -8,7 +9,8 @@ import { writeFailure } from '@/libs/writeFailure'
 
 export async function GET(req, { params }) {
     const searchParams = (req.nextUrl.searchParams)
-    const language = searchParams.get('lang');
+    const { language, response: badLanguage } = readLanguage(searchParams)
+    if (badLanguage) return badLanguage
     const { slug } = await params
 
      const data = await getBlogBySlugAndLanguage(slug, language)

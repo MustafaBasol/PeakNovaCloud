@@ -1,4 +1,5 @@
-  const url = process.env.NEXT_PUBLIC_SITE_URL
+  // Browser calls stay same-origin so the admin cookie is sent from www and apex alike.
+  const url = typeof window === 'undefined' ? process.env.NEXT_PUBLIC_SITE_URL : ''
   
   export const getAboutData = async(locale) => {        
    

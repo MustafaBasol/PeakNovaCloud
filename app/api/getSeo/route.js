@@ -1,3 +1,4 @@
+import { readLanguage } from '@/libs/language'
 
 import { NextResponse } from 'next/server'
 import { authenticate } from '../../../middleware/auth.js'
@@ -12,7 +13,8 @@ import {
 
 export async function GET(req) {
     const searchParams = (req.nextUrl.searchParams)
-    const language = searchParams.get('lang'); 
+    const { language, response: badLanguage } = readLanguage(searchParams)
+    if (badLanguage) return badLanguage
     const page = searchParams.get('page')
     if(page) {
                const data = await listSeosByLanguageAndPage(language, page)

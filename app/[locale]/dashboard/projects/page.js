@@ -85,6 +85,7 @@ export default function ManageProjects() {
 
   return (
     <div className="container mx-auto p-4">
+      <p className="mb-4 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">Bilgi: Yayındaki Projeler sayfası artık bu listeyi okumuyor; vaka içerikleri kodda (libs/sfProjects.js) tutuluyor. Buradaki kayıtlar sitede görünmez.</p>
       <h1 className="text-3xl font-bold mb-6">Projeleri yönet</h1>
       <button
         onClick={() => addItem()}
