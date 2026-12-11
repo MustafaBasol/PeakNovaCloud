@@ -1,4 +1,5 @@
 import prisma from '@/libs/prisma'
+import { sanitizeBlogContent } from '@/libs/blogContent'
 import { normalizeDocument, normalizeDocuments } from '@/repositories/normalizeDocument'
 
 export async function listBlogsByLanguage(language) {
@@ -30,7 +31,7 @@ export async function createBlog(data) {
       title: data.title,
       slug: data.slug,
       language: data.language,
-      content: data.content ?? [],
+      content: sanitizeBlogContent(data.content),
       coverImage: data.coverImage || null,
       seo: data.seo ?? null,
       summary: data.summary,
@@ -53,7 +54,7 @@ export async function updateBlogById(id, data) {
       title: data.title,
       slug: data.slug,
       language: data.language,
-      content: data.content,
+      content: sanitizeBlogContent(data.content),
       coverImage: data.coverImage || null,
       seo: data.seo ?? null,
       summary: data.summary,
@@ -69,7 +70,7 @@ export async function updateBlogBySlug(slug, data) {
       title: data.title,
       slug: data.slug,
       language: data.language,
-      content: data.content,
+      content: sanitizeBlogContent(data.content),
       coverImage: data.coverImage || null,
       seo: data.seo ?? null,
       summary: data.summary,

@@ -15,7 +15,8 @@ export default function SingleBlog({ blog, t, locale }) {
     >
         <div className='relative h-80'>
             <Image 
-                src={'/about.jpg'}
+                src={blog.coverImage || '/about.jpg'}
+                unoptimized={Boolean(blog.coverImage)}
                 fill
                 alt={blog.title}
                 className='object-cover rounded-lg'                   

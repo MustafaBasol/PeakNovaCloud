@@ -1,345 +1,111 @@
 'use client'
-import React, { useState } from 'react';
-import { getEntityId } from '@/libs/entityId';
+import React, { useState } from 'react'
+import dynamic from 'next/dynamic'
+import { getEntityId } from '@/libs/entityId'
+import { blocksToHtml, slugify } from '@/libs/blogBlocks'
+
+const BlogEditor = dynamic(() => import('./BlogEditor'), {
+  ssr: false,
+  loading: () => <div className="min-h-[360px] rounded-lg border p-5 text-gray-400">Editör yükleniyor…</div>,
+})
+
+const LANGUAGES = [['tr', 'Türkçe'], ['en', 'English'], ['fr', 'Français'], ['de', 'Deutsch']]
 
 export default function PopUpBlog({ setIsOpen, item = {}, handleSubmit, error }) {
- 
-  const [formData, setFormData] = useState(item);
+  const isEdit = Boolean(getEntityId(item))
+  const [formData, setFormData] = useState({
+    ...item,
+    title: item.title || '',
+    slug: item.slug || '',
+    summary: item.summary || '',
+    coverImage: item.coverImage || '',
+    language: item.language || 'tr',
+    seo: item.seo && typeof item.seo === 'object' ? item.seo : {},
+  })
+  const [slugTouched, setSlugTouched] = useState(isEdit)
+  const [html, setHtml] = useState(() => blocksToHtml(item.content))
+  const [saving, setSaving] = useState(false)
+  const [localError, setLocalError] = useState('')
 
-  const [contentBlocks, setContentBlocks] = useState(item.content || []);
+  const set = (name, value) => setFormData((prev) => ({ ...prev, [name]: value }))
+  const setSeo = (name, value) => setFormData((prev) => ({ ...prev, seo: { ...prev.seo, [name]: value } }))
 
- 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: value,
-    }));
-  };
+  const onTitle = (value) => {
+    setFormData((prev) => ({ ...prev, title: value, slug: slugTouched ? prev.slug : slugify(value) }))
+  }
 
-  
-  const handleSeoChange = (event) => {
-    const { name, value } = event.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      seo: {
-        ...prevData.seo,
-        [name]: value,
-      },
-    }));
-  };
+  const onSubmit = async (event) => {
+    event.preventDefault()
+    const textOnly = html.replace(/<[^>]*>/g, '').trim()
+    if (!textOnly && !/<(img|video|iframe)\b|data-embed/i.test(html)) {
+      setLocalError('Yazının içeriği boş.')
+      return
+    }
+    setLocalError('')
+    setSaving(true)
+    try {
+      await handleSubmit(event, { ...formData, content: [{ type: 'html', html }] })
+    } finally {
+      setSaving(false)
+    }
+  }
 
-  const handleContentBlockChange = (index, event) => {
-    const { name, value } = event.target;
-    setContentBlocks((prevBlocks) => {
-      const updatedBlocks = [...prevBlocks];
-      updatedBlocks[index] = {
-        ...updatedBlocks[index],
-        [name]: value,
-      };
-      return updatedBlocks;
-    });
-  };
-
-  const addContentBlock = (type) => {
-    setContentBlocks((prevBlocks) => [
-      ...prevBlocks,
-      {
-        type: type,
-        content: '',
-        title: '',
-        imageUrl: '',
-        caption: '',
-      },
-    ]);
-  };
-
-  const removeContentBlock = (index) => {
-    setContentBlocks((prevBlocks) => prevBlocks.filter((_, i) => i !== index));
-  };
-
-  const onSubmit = (event) => {
-    event.preventDefault();
-    const updatedFormData = {
-      ...formData,
-      content: contentBlocks,
-    };
-    handleSubmit(event, updatedFormData);
-  };
+  const shownError = localError || error
 
   return (
-    <div
-      className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50"
-      onClick={() => setIsOpen(false)}
-    >
-      <div
-        className="relative bg-white p-6 rounded-md w-4/6 max-h-screen overflow-y-auto"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <h2 className="text-xl font-bold mb-4">
-          {getEntityId(item) ? 'Edit Blog Post' : 'Add New Blog Post'}
-        </h2>
-        {error && <div className="text-red-500 mb-2">{error}</div>}
-        <form onSubmit={onSubmit}>
-          {/* Title */}
-          <div className="mb-4">
-            <label htmlFor="title" className="block text-gray-700">
-              Title
-            </label>
-            <input
-              type="text"
-              id="title"
-              name="title"
-              value={formData.title}
-              onChange={handleChange}
-              className="w-full p-2 border rounded"
-              required
-            />
-          </div>
-
-          {/* Slug */}
-          <div className="mb-4">
-            <label htmlFor="slug" className="block text-gray-700">
-              Slug
-            </label>
-            <input
-              type="text"
-              id="slug"
-              name="slug"
-              value={formData.slug}
-              onChange={handleChange}
-              className="w-full p-2 border rounded"
-              required
-            />
-          </div>
-
-          {/* Summary */}
-          <div className="mb-4">
-            <label htmlFor="summary" className="block text-gray-700">
-              Summary
-            </label>
-            <textarea
-              id="summary"
-              name="summary"
-              value={formData.summary}
-              onChange={handleChange}
-              className="w-full p-2 border rounded"
-              required
-            />
-          </div>
-
-          {/* Cover Image */}
-          <div className="mb-4">
-            <label htmlFor="coverImage" className="block text-gray-700">
-              Cover Image URL
-            </label>
-            <input
-              type="text"
-              id="coverImage"
-              name="coverImage"
-              value={formData.coverImage}
-              onChange={handleChange}
-              className="w-full p-2 border rounded"
-            />
-          </div>
-
-          {/* Language */}
-          <div className="mb-4">
-            <label htmlFor="language" className="block text-gray-700">
-              Language
-            </label>
-            <select
-              id="language"
-              name="language"
-              value={formData.language}
-              onChange={handleChange}
-              className="w-full p-2 border rounded"
-              required
-            >
-              <option value="en">English</option>
-              <option value="tr">Turkish</option>
-              <option value="fr">French</option>
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-white text-gray-900">
+      <form onSubmit={onSubmit} className="mx-auto max-w-3xl px-4 pb-24">
+        <div className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center justify-between gap-3 border-b bg-white/95 px-4 py-3">
+          <span className="text-sm text-gray-500">{isEdit ? 'Yazıyı düzenle' : 'Yeni yazı'}</span>
+          <div className="flex items-center gap-3">
+            <select aria-label="Dil" value={formData.language} onChange={(e) => set('language', e.target.value)} className="rounded border p-1.5 text-sm">
+              {LANGUAGES.map(([code, label]) => <option key={code} value={code}>{label}</option>)}
             </select>
-          </div>
-
-          {/* SEO Fields */}
-          <div className="mb-4">
-            <h3 className="text-lg font-semibold mb-2">SEO Metadata</h3>
-            <div className="mb-2">
-              <label htmlFor="metaTitle" className="block text-gray-700">
-                Meta Title
-              </label>
-              <input
-                type="text"
-                id="metaTitle"
-                name="metaTitle"
-                value={formData.seo.metaTitle || ''}
-                onChange={handleSeoChange}
-                className="w-full p-2 border rounded"
-              />
-            </div>
-            <div className="mb-2">
-              <label htmlFor="metaDescription" className="block text-gray-700">
-                Meta Description
-              </label>
-              <textarea
-                id="metaDescription"
-                name="metaDescription"
-                value={formData.seo.metaDescription || ''}
-                onChange={handleSeoChange}
-                className="w-full p-2 border rounded"
-              />
-            </div>
-            <div className="mb-2">
-              <label htmlFor="metaKeywords" className="block text-gray-700">
-                Meta Keywords
-              </label>
-              <input
-                type="text"
-                id="metaKeywords"
-                name="metaKeywords"
-                value={formData.seo.metaKeywords || ''}
-                onChange={handleSeoChange}
-                className="w-full p-2 border rounded"
-              />
-            </div>
-          </div>
-
-          {/* Content Blocks */}
-          <div className="mb-4">
-            <h3 className="text-lg font-semibold mb-2">Content Blocks</h3>
-            {contentBlocks.map((block, index) => (
-              <div key={index} className="mb-4 p-4 border rounded">
-                <div className="flex justify-between items-center mb-2">
-                  <h4 className="text-md font-semibold">Block {index + 1}</h4>
-                  <button
-                    type="button"
-                    onClick={() => removeContentBlock(index)}
-                    className="text-red-500"
-                  >
-                    Remove
-                  </button>
-                </div>
-                {/* Type */}
-                <div className="mb-2">
-                  <label htmlFor={`type-${index}`} className="block text-gray-700">
-                    Type
-                  </label>
-                  <select
-                    id={`type-${index}`}
-                    name="type"
-                    value={block.type}
-                    onChange={(e) => handleContentBlockChange(index, e)}
-                    className="w-full p-2 border rounded"
-                    required
-                  >
-                    <option value="text">Text</option>
-                    <option value="image">Image</option>
-                  </select>
-                </div>
-                {/* For Text Type */}
-                {block.type === 'text' && (
-                  <>
-                    {/* Title */}
-                    <div className="mb-2">
-                      <label htmlFor={`title-${index}`} className="block text-gray-700">
-                        Title
-                      </label>
-                      <input
-                        type="text"
-                        id={`title-${index}`}
-                        name="title"
-                        value={block.title}
-                        onChange={(e) => handleContentBlockChange(index, e)}
-                        className="w-full p-2 border rounded"
-                        required
-                      />
-                    </div>
-                    {/* Content */}
-                    <div className="mb-2">
-                      <label htmlFor={`content-${index}`} className="block text-gray-700">
-                        Content
-                      </label>
-                      <textarea
-                        id={`content-${index}`}
-                        name="content"
-                        value={block.content}
-                        onChange={(e) => handleContentBlockChange(index, e)}
-                        className="w-full p-2 border rounded"
-                        required
-                      />
-                    </div>
-                  </>
-                )}
-                {/* For Image Type */}
-                {block.type === 'image' && (
-                  <>
-                    {/* Image URL */}
-                    <div className="mb-2">
-                      <label htmlFor={`imageUrl-${index}`} className="block text-gray-700">
-                        Image URL
-                      </label>
-                      <input
-                        type="text"
-                        id={`imageUrl-${index}`}
-                        name="imageUrl"
-                        value={block.imageUrl}
-                        onChange={(e) => handleContentBlockChange(index, e)}
-                        className="w-full p-2 border rounded"
-                        required
-                      />
-                    </div>
-                    {/* Caption */}
-                    <div className="mb-2">
-                      <label htmlFor={`caption-${index}`} className="block text-gray-700">
-                        Caption
-                      </label>
-                      <input
-                        type="text"
-                        id={`caption-${index}`}
-                        name="caption"
-                        value={block.caption}
-                        onChange={(e) => handleContentBlockChange(index, e)}
-                        className="w-full p-2 border rounded"
-                      />
-                    </div>
-                  </>
-                )}
-              </div>
-            ))}
-            <div className="flex space-x-4">
-              <button
-                type="button"
-                onClick={() => addContentBlock('text')}
-                className="mt-2 px-4 py-2 bg-green-500 text-white rounded"
-              >
-                Add Text Block
-              </button>
-              <button
-                type="button"
-                onClick={() => addContentBlock('image')}
-                className="mt-2 px-4 py-2 bg-blue-500 text-white rounded"
-              >
-                Add Image Block
-              </button>
-            </div>
-          </div>
-
-          {/* Form Buttons */}
-          <div className="flex justify-end mt-4">
-            <button
-              type="button"
-              onClick={() => setIsOpen(false)}
-              className="mr-4 px-4 py-2 bg-gray-500 text-white rounded"
-            >
-              Cancel
-            </button>
-            <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded">
-              {getEntityId(item) ? 'Save' : 'Add'}
+            <button type="button" onClick={() => setIsOpen(false)} className="rounded px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-100">Kapat</button>
+            <button type="submit" disabled={saving} className="rounded-full bg-green-600 px-5 py-1.5 text-sm font-medium text-white disabled:opacity-60">
+              {saving ? 'Kaydediliyor…' : isEdit ? 'Kaydet' : 'Yayınla'}
             </button>
           </div>
-        </form>
-      </div>
+        </div>
+
+        {shownError && <div role="alert" className="mt-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">{shownError}</div>}
+
+        <textarea
+          aria-label="Başlık" required rows={2} placeholder="Başlık"
+          value={formData.title} onChange={(e) => onTitle(e.target.value)}
+          className="mt-8 w-full resize-none border-0 bg-transparent font-serif text-4xl font-bold leading-tight outline-none placeholder:text-gray-300 md:text-5xl"
+        />
+        <textarea
+          aria-label="Alt başlık" required rows={2} placeholder="Kısa özet / alt başlık"
+          value={formData.summary} onChange={(e) => set('summary', e.target.value)}
+          className="mt-2 w-full resize-none border-0 bg-transparent font-serif text-xl leading-snug text-gray-600 outline-none placeholder:text-gray-300"
+        />
+
+        <div className="my-6">
+          <label htmlFor="coverImage" className="mb-1 block text-sm text-gray-500">Kapak görseli bağlantısı</label>
+          <input id="coverImage" value={formData.coverImage} onChange={(e) => set('coverImage', e.target.value)} placeholder="https://… veya /gorsel.jpg" className="w-full rounded border p-2" />
+          {formData.coverImage && /^(https?:\/\/|\/)/.test(formData.coverImage) && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={formData.coverImage} alt="" className="mt-3 max-h-64 w-full rounded-lg object-cover" />
+          )}
+        </div>
+
+        <BlogEditor initialHtml={html} onChange={setHtml} />
+
+        <details className="mt-8 rounded-lg border p-4">
+          <summary className="cursor-pointer font-medium">Adres (slug) ve SEO</summary>
+          <div className="mt-4 flex flex-col gap-3">
+            <label className="text-sm text-gray-600" htmlFor="slug">Slug</label>
+            <input id="slug" required value={formData.slug} onChange={(e) => { setSlugTouched(true); set('slug', slugify(e.target.value)) }} className="rounded border p-2" />
+            <label className="text-sm text-gray-600" htmlFor="metaTitle">Meta başlık</label>
+            <input id="metaTitle" value={formData.seo.metaTitle || ''} onChange={(e) => setSeo('metaTitle', e.target.value)} className="rounded border p-2" />
+            <label className="text-sm text-gray-600" htmlFor="metaDescription">Meta açıklama</label>
+            <textarea id="metaDescription" value={formData.seo.metaDescription || ''} onChange={(e) => setSeo('metaDescription', e.target.value)} className="rounded border p-2" />
+            <label className="text-sm text-gray-600" htmlFor="metaKeywords">Anahtar kelimeler</label>
+            <input id="metaKeywords" value={formData.seo.metaKeywords || ''} onChange={(e) => setSeo('metaKeywords', e.target.value)} className="rounded border p-2" />
+          </div>
+        </details>
+      </form>
     </div>
-  );
+  )
 }

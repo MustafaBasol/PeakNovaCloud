@@ -15,7 +15,9 @@ export default function BlogPageImage({ blogData }) {
             <div className='w-full'>
                 <Image 
                     className='rounded-lg'
-                    layout='responsive'
+                    unoptimized
+                    sizes='100vw'
+                    style={{ width: '100%', height: 'auto' }}
                     alt={blogData.title}
                     src={cover}
                     width={16}

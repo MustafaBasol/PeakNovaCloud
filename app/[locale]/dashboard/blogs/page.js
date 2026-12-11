@@ -40,7 +40,7 @@ export default function ManageBlogs() {
   }
 
   const addItem = () => {
-    setCurrentItem({ title: '', coverImage: '', language: locale, slug:'', summary:'',seo:'', content:''  })
+    setCurrentItem({ title: '', coverImage: '', language: locale, slug:'', summary:'', seo:{}, content:[] })
     setIsOpen(true)
     setError('')
   }
@@ -57,17 +57,22 @@ export default function ManageBlogs() {
   }
 
   const handleSubmit = async (e, formData) => {
-    e.preventDefault();        
+    e.preventDefault();
     try {
-      if(getEntityId(formData)) {
-        await updateBlog(formData, formData.slug)
-      } else {
-        await createBlog(formData)
+      const isEdit = Boolean(getEntityId(formData))
+      // The URL needs the slug the post had when it was loaded, not an edited one.
+      const result = isEdit
+        ? await updateBlog(formData, currentItem.slug)
+        : await createBlog(formData)
+
+      if (!result?.success) {
+        setError(result?.error || 'Kaydedilemedi. Oturumun süresi dolmuş olabilir; yeniden giriş yap.')
+        return
       }
-      
-      setError('Success');
+
+      setError('')
       setIsOpen(false);
-      
+
       const blogData = await getBlogs(locale);
       setBlogs(blogData.data);
     } catch (err) {
@@ -101,7 +106,7 @@ export default function ManageBlogs() {
             >
               <div className="flex flex-col">
                 <h6 className="font-bold">{item.title}</h6>
-                <p>{item.description}</p>
+                <p>{item.summary}</p>
               </div>
 
               <div className="flex flex-col gap-2 text-white">
