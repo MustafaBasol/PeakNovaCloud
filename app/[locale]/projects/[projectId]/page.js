@@ -1,27 +1,28 @@
 import React from 'react'
-import SingleProject from '@/components/singleProjectPage/SingleProject'
-import Footer from '@/components/footer/Footer'
-import { getBlogs, getProject } from '@/libs/serverData'
 import { notFound } from 'next/navigation'
-import BlogHolder from '@/components/blog/BlogHolder'
 import { getLocale } from 'next-intl/server'
+import Footer from '@/components/footer/Footer'
+import SfCaseDetail from '@/components/sf-projects/SfCaseDetail'
+import { Cta, sfFontClass } from '@/components/sf-projects/SfShared'
+import { getSfProjects } from '@/libs/sfProjects'
 
 export default async function SingleProjectPage({ params }) {
-
   const { projectId } = await params
-  const projectData = await getProject(projectId)
   const locale = await getLocale()
-  const blogData = await getBlogs(locale)
+  const { ui, items } = getSfProjects(locale)
+  const item = items.find((i) => i.slug === projectId)
 
-  if (!projectData?.data) {
+  if (!item) {
     notFound()
   }
-  
+
   return (
-    <div className='bg-[--light]'>
-      <SingleProject projectData={projectData.data} />
-      <BlogHolder blogData={blogData.data} locale={locale} />        
-      <Footer color='var(--white)' />
+    <div>
+      <div className={`pj ${sfFontClass}`}>
+        <SfCaseDetail ui={ui} item={item} locale={locale} />
+        <Cta ui={ui} locale={locale} />
+      </div>
+      <Footer color="var(--white)" />
     </div>
   )
 }
