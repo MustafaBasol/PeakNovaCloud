@@ -30,6 +30,10 @@ export default async function RootLayout({ children, params }) {
   const messages = await getMessages();
   const pathname = (await headers()).get('x-pn-path') || '';
   const isHome = /^\/(en|fr|de|tr)\/?$/.test(pathname);
+  // Unknown URLs render the 404 page, which draws its own header; only known
+  // sections still use the legacy header.
+  const section = pathname.split('/').filter(Boolean)[1] || '';
+  const hasLegacyHeader = ['about', 'admin', 'blogs', 'contact', 'dashboard', 'policy', 'projects', 'services'].includes(section);
 
   return (
     <html lang={locale} className={montserrat.variable} suppressHydrationWarning>
@@ -45,7 +49,7 @@ export default async function RootLayout({ children, params }) {
       </head>
       <body className={`font-site md:!overflow-y-scroll overflow-x-hidden smooth-scrool bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors`}>
         <NextIntlClientProvider messages={messages}>
-          {isHome ? null : <Header locale={locale} />}
+          {!isHome && hasLegacyHeader ? <Header locale={locale} /> : null}
           {children}
         </NextIntlClientProvider>
       </body>
