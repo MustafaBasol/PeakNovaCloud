@@ -1,12 +1,13 @@
 import { getLocale } from 'next-intl/server'
 import Footer from '@/components/footer/Footer'
 import { Cta } from '@/components/sf-projects/SfShared'
-import { getAboutData, getPage, getPageMetadata } from '@/libs/serverData'
+import { getAboutData, getPage } from '@/libs/serverData'
 import { getSfProjects } from '@/libs/sfProjects'
+import { staticSeo } from '@/libs/seo'
 
 export async function generateMetadata({ params }) {
   const { locale } = await params
-  return getPageMetadata(locale, 'about')
+  return staticSeo(locale, 'about', '/about')
 }
 
 export default async function AboutPage() {
@@ -15,7 +16,7 @@ export default async function AboutPage() {
   const hero = sections.find((item) => item.section === 'about-hero')
   const team = sections.find((item) => item.section === 'about-team')
   const values = (await getAboutData(locale)).data
-  const root = locale === 'tr' ? 'Hakkımızda' : 'About'
+  const root = { tr: 'Hakkımızda', fr: 'À propos', de: 'Über uns' }[locale] || 'About'
   const { ui } = getSfProjects(locale)
 
   return (

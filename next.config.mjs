@@ -76,6 +76,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // One canonical host: the bare domain moves to www.
+      { source: '/:path*', has: [{ type: 'host', value: 'peaknovas.com' }], destination: 'https://www.peaknovas.com/:path*', permanent: true },
       { source: '/:locale(en|fr|de|tr)/work', destination: '/:locale/projects', permanent: false },
       { source: '/:locale(en|fr|de|tr)/work/:path*', destination: '/:locale/projects', permanent: false },
       { source: '/:locale(en|fr|de|tr)/blog', destination: '/:locale/blogs', permanent: false },

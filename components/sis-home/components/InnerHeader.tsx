@@ -12,7 +12,7 @@ export function InnerHeader({ locale, section }: { locale: string; section: stri
         header={localizeHeader(headerFor(locale), locale)}
         homeHref={`/${locale}/`}
         locale={locale}
-        localeSection={section === "solutions" ? "solutions/salesforce-crm" : section}
+        localeSection={section}
       />
       <span id="main" />
     </div>

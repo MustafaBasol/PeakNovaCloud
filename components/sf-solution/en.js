@@ -1,4 +1,4 @@
-// English copy, keyed by the Turkish text of the design. French and German fall back to it.
+// English copy, keyed by the Turkish text of the design.
 export const EN = {
   "Önce": "Start with",
   ", altı adımlık bir akış.": ", a six-step flow.",

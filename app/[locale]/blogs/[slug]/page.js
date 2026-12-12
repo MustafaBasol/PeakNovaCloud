@@ -11,6 +11,8 @@ import { getSfProjects } from '@/libs/sfProjects'
 import { blogUi, formatDate, readingMinutes } from '@/libs/blogUi'
 import { publicSrc } from '@/libs/imageSrc'
 import { getEntityId } from '@/libs/entityId'
+import JsonLd from '@/components/seo/JsonLd'
+import { SITE_URL, pageUrl, withSeo } from '@/libs/seo'
 
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params
@@ -19,12 +21,13 @@ export async function generateMetadata({ params }) {
   const seo = post.seo && typeof post.seo === 'object' ? post.seo : {}
   const title = seo.metaTitle || post.title
   const description = seo.metaDescription || post.summary
-  return {
-    title,
-    description,
-    keywords: seo.metaKeywords || undefined,
-    openGraph: { type: 'article', title, description, images: post.coverImage ? [publicSrc(post.coverImage)] : undefined },
-  }
+  const image = post.coverImage ? publicSrc(post.coverImage) : undefined
+  const meta = withSeo(locale, `/blogs/${slug}`, { title, description, keywords: seo.metaKeywords || undefined }, {
+    type: 'article',
+    image: image?.startsWith('/') ? `${SITE_URL}${image}` : image,
+  })
+  // Each language has its own slugs, so a post names no alternates.
+  return { ...meta, alternates: { canonical: meta.alternates.canonical } }
 }
 
 export default async function BlogPage({ params }) {
@@ -41,6 +44,18 @@ export default async function BlogPage({ params }) {
 
   return (
     <div>
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.summary,
+        datePublished: post.createdAt,
+        dateModified: post.updatedAt || post.createdAt,
+        inLanguage: locale,
+        mainEntityOfPage: pageUrl(locale, `/blogs/${slug}`),
+        author: { '@id': `${SITE_URL}/#organization` },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      }} />
       <div className="pj">
         <nav className="crumb" aria-label="Breadcrumb">
           <Link href={`/${locale}/blogs`}>{ui.root}</Link><span aria-hidden="true">/</span><span>{post.title}</span>

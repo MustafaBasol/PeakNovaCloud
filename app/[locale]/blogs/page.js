@@ -3,13 +3,14 @@ import { getLocale } from 'next-intl/server'
 import Footer from '@/components/footer/Footer'
 import BlogCards from '@/components/sf-blog/BlogCards'
 import { Cta } from '@/components/sf-projects/SfShared'
-import { getBlogs, getPageMetadata } from '@/libs/serverData'
+import { getBlogs } from '@/libs/serverData'
 import { getSfProjects } from '@/libs/sfProjects'
+import { staticSeo } from '@/libs/seo'
 import { blogUi } from '@/libs/blogUi'
 
 export async function generateMetadata({ params }) {
   const { locale } = await params
-  return getPageMetadata(locale, 'blogs')
+  return staticSeo(locale, 'blogs', '/blogs')
 }
 
 export default async function Blog() {
