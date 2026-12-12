@@ -17,6 +17,8 @@ type Props = {
   homeHref: string;
   locale: string;
   logoSrc?: string;
+  /** Section kept when switching language, e.g. "projects". Empty goes to the home page. */
+  localeSection?: string;
   /** Mega menus and mobile sheet copy. */
   header: HeaderContent;
 };
@@ -40,13 +42,13 @@ type MenuKey = "solutions" | "products";
  * - No endless loop (it runs on pages without a pause control, WCAG 2.2.2): the CTA ring pulses twice
  *   and again on hover/focus, the capsule bobs once when it appears. Reduced motion removes both.
  */
-function LangNav({ locale, label }: { locale: string; label: string }) {
+function LangNav({ locale, label, section = "" }: { locale: string; label: string; section?: string }) {
   return (
     <nav className="pn-hdr__lang" aria-label={label}>
       {LOCALES.map((item) => (
         <a
           key={item.code}
-          href={`/${item.code}/`}
+          href={`/${item.code}/${section}`}
           hrefLang={item.code}
           lang={item.code}
           aria-label={item.label}
@@ -59,7 +61,7 @@ function LangNav({ locale, label }: { locale: string; label: string }) {
   );
 }
 
-export function SiteHeader({ content, homeHref, locale, logoSrc = "/brand/logo-horizontal.png", header }: Props) {
+export function SiteHeader({ content, homeHref, locale, logoSrc = "/brand/logo-horizontal.png", header, localeSection }: Props) {
   const [open, setOpen] = useState<MenuKey | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [sheet, setSheet] = useState(false);
@@ -240,7 +242,7 @@ export function SiteHeader({ content, homeHref, locale, logoSrc = "/brand/logo-h
           </ul>
         </nav>
         <div className="pn-hdr__end">
-          <LangNav locale={locale} label={header.localeLabel} />
+          <LangNav locale={locale} label={header.localeLabel} section={localeSection} />
           <a className="pn-hdr__cta" href={content.contactHref}>
             <span className="pn-hdr__dot" aria-hidden="true" />
             {content.contactLabel}
@@ -290,7 +292,7 @@ export function SiteHeader({ content, homeHref, locale, logoSrc = "/brand/logo-h
       {/* Scrolled state: out of flow, hidden from AT and focus until shown. */}
       <div className="pn-hdr__capsule pn-hdr__glass" data-show={scrolled || undefined} inert={!scrolled} aria-hidden={!scrolled}>
         {logo("pn-hdr__logo")}
-        <LangNav locale={locale} label={header.localeLabel} />
+        <LangNav locale={locale} label={header.localeLabel} section={localeSection} />
         <nav className="pn-hdr__cnav" aria-label={header.navLabel}>
           {content.nav.map((item) => (
             <a key={item.href} href={item.href} aria-current={isCurrent(item.href)}>{item.label}</a>
@@ -336,7 +338,7 @@ export function SiteHeader({ content, homeHref, locale, logoSrc = "/brand/logo-h
             <li key={q.href}><a href={q.href} onClick={() => setSheet(false)}>{q.label}</a></li>
           ))}
         </ul>
-        <LangNav locale={locale} label={header.localeLabel} />
+        <LangNav locale={locale} label={header.localeLabel} section={localeSection} />
         <a className="pn-hdr__sheetcta" href={content.contactHref} onClick={() => setSheet(false)}>
           <span className="pn-hdr__dot" aria-hidden="true" />
           {content.contactLabel}

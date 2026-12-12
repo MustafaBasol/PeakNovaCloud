@@ -24,7 +24,7 @@ export const notFoundTr: NotFoundContent = {
   titleEnd: " bir şey inşa etmedik.",
   lead: "Bağlantı eski olabilir ya da adres yanlış yazılmış olabilir. Aradığınızı birlikte bulalım.",
   primary: { label: "Ana sayfaya dönün", href: "/tr/" },
-  secondary: { label: "Çözümlere göz atın", href: "/tr/solutions/" },
+  secondary: { label: "Çözümlere göz atın", href: "/tr/solutions/salesforce-crm/" },
   terminal: {
     pathFallback: "/tr/",
     statusLabel: "durum:",

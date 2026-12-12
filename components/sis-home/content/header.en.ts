@@ -6,7 +6,7 @@ export const headerEn: HeaderContent = {
   localeLabel: "Language",
   submenuSuffix: " submenu",
   solutions: {
-    navHref: "/tr/solutions/",
+    navHref: "/tr/solutions/salesforce-crm/",
     items: [
       { title: "AI agents", text: "Agents that answer, qualify, and hand the work to a person when it matters.", href: "/tr/solutions/ai-agents/" },
       { title: "AI solutions", text: "Search, extraction and summarization over your documents.", href: "/tr/solutions/ai-solutions/" },
@@ -16,7 +16,7 @@ export const headerEn: HeaderContent = {
       { title: "Integration and data", text: "Flows that make your systems work as one.", href: "/tr/solutions/integrations/" },
     ],
     footText: "Every solution starts from a real operational problem.",
-    footLink: { label: "All solutions", href: "/tr/solutions/" },
+    footLink: { label: "All solutions", href: "/tr/solutions/salesforce-crm/" },
   },
   products: {
     navHref: "/tr/products/",

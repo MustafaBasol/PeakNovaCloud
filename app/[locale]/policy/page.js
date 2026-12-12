@@ -1,14 +1,16 @@
 
 import { getTranslations } from 'next-intl/server';
 import Footer from '@/components/footer/Footer';
+import '@/components/sf-projects/sf-projects.css';
 
 export default async function PrivacyPolicy() {
   const t = await getTranslations('PrivacyPolicy');
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
+    <div className="pj">
+    <div className="legal">
       <h1 className="text-3xl font-bold mb-4">{t('title')}</h1>
-      <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">{t('lastUpdated')}</p>
+      <p className="text-sm mb-6">{t('lastUpdated')}</p>
       <p className="mb-4">{t('description')}</p>
       <p className="mb-4">{t('agreement')}</p>
       
@@ -74,11 +76,13 @@ export default async function PrivacyPolicy() {
       <ul className="list-disc list-inside mt-4">
         <li>
           {t('emailLabel')}: 
-          <a href="mailto:info@peaknovas.com" className="text-blue-600 dark:text-blue-400 hover:underline">
+          <a href="mailto:info@peaknovas.com" className="hover:underline">
             info@peaknovas.com
           </a>
         </li>
       </ul>
+    </div>
+    <div style={{ height: 80 }} />
     </div>
   );
 }

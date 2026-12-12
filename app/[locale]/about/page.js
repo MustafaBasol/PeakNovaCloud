@@ -1,55 +1,57 @@
-import React from 'react'
-import AboutHero from '../../../components/about-page/AboutHero'
-import AboutTeam from '../../../components/about-page/AboutTeam'
-import AboutVision from '../../../components/about-page/AboutVision'
-import Contact from '../../../components/contact/Contact'
-import AboutAction from '../../../components/about-page/AboutAction'
-import Footer from '../../../components/footer/Footer'
-import Faq from '../../../components/faq/Faq'
-import { getAboutData, getBlogs, getFaq, getPage, getPageMetadata } from '@/libs/serverData'
 import { getLocale } from 'next-intl/server'
-import BlogHolder from '@/components/blog/BlogHolder'
+import Footer from '@/components/footer/Footer'
 import CookieAccepter from '@/components/CookieAccepter'
+import { Cta } from '@/components/sf-projects/SfShared'
+import { getAboutData, getPage, getPageMetadata } from '@/libs/serverData'
+import { getSfProjects } from '@/libs/sfProjects'
 
 export async function generateMetadata({ params }) {
   const { locale } = await params
   return getPageMetadata(locale, 'about')
 }
 
-
 export default async function AboutPage() {
-
   const locale = await getLocale()
+  const sections = (await getPage(locale, 'about')).data
+  const hero = sections.find((item) => item.section === 'about-hero')
+  const team = sections.find((item) => item.section === 'about-team')
+  const values = (await getAboutData(locale)).data
+  const root = locale === 'tr' ? 'Hakkımızda' : 'About'
+  const { ui } = getSfProjects(locale)
 
-  const aboutData = await getAboutData(locale)
-  const faqData = await getFaq(locale)
-  const pageData = await getPage(locale, 'about')
-  const blogData = await getBlogs(locale)
-  
   return (
-    <div className='h-auto'>
-        <AboutHero pageData={pageData} />   
-        <div className='h-auto flex items-start py-14 md:py-16'>
-           <AboutTeam pageData={pageData} />
-        </div>
-        <div className='h-auto py-8 md:py-16'>
-          <AboutAction pageData={pageData} />
-        </div>
-        <div className='h-auto py-16 md:py-0'>
-            {
-                aboutData.data.map((item, i) => {
-                    return (
-                        <AboutVision key={i} item={item} />
-                    )
-                })
-            }            
-        </div>
-        <BlogHolder blogData={blogData.data} locale={locale} />
-        <Faq data={faqData} color='primary' />
-        <Contact id={'about-contact'} color='light' pageData={pageData} /> 
-        <CookieAccepter locale={locale} />        
-        <Footer color='var(--light)' />     
-    </div>
-
+    <main>
+      <div className="pj">
+        <section className="top" aria-labelledby="about-title">
+          <nav className="crumb" aria-label="Breadcrumb"><span>{root}</span></nav>
+          <div className="intro wide-intro">
+            <p className="kick"><b />{root}</p>
+            <h1 className="h2" id="about-title">{hero?.title || root}</h1>
+            {hero?.description ? <p className="lead">{hero.description}</p> : null}
+          </div>
+          {values.length ? (
+            <div className="wrap tiles three">
+              {values.map((item) => (
+                <article key={item.title}><b>{item.title}</b><p>{item.description}</p></article>
+              ))}
+            </div>
+          ) : null}
+          {team?.cards?.length ? (
+            <div className="wrap">
+              <h2 className="h2 sub">{team.title}</h2>
+              <p className="lead">{team.description}</p>
+              <div className="tiles three">
+                {team.cards.map((card, index) => (
+                  <article key={card.title}><span>{String(index + 1).padStart(2, '0')}</span><b>{card.title}</b><p>{card.description}</p></article>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </section>
+        <Cta ui={ui} locale={locale} />
+      </div>
+      <CookieAccepter locale={locale} />
+      <Footer color="var(--white)" />
+    </main>
   )
 }

@@ -36,7 +36,7 @@ export const headerTr: HeaderContent = {
   localeLabel: "Dil",
   submenuSuffix: " alt menüsü",
   solutions: {
-    navHref: "/tr/solutions/",
+    navHref: "/tr/solutions/salesforce-crm/",
     items: [
       { title: "AI ajanları", text: "Yanıt veren, ayıklayan ve gerektiğinde işi bir kişiye devreden ajanlar.", href: "/tr/solutions/ai-agents/" },
       { title: "AI çözümleri", text: "Belgeleriniz üzerinde arama, veri çıkarma ve özetleme.", href: "/tr/solutions/ai-solutions/" },
@@ -46,7 +46,7 @@ export const headerTr: HeaderContent = {
       { title: "Entegrasyon ve veri", text: "Sistemlerinizi tek bir bütün gibi çalıştıran akışlar.", href: "/tr/solutions/integrations/" },
     ],
     footText: "Her çözüm gerçek bir iş sorunuyla başlar.",
-    footLink: { label: "Tüm çözümler", href: "/tr/solutions/" },
+    footLink: { label: "Tüm çözümler", href: "/tr/solutions/salesforce-crm/" },
   },
   products: {
     navHref: "/tr/products/",

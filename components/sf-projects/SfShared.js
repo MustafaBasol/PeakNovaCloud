@@ -62,7 +62,7 @@ export function Cta({ ui, locale }) {
         {ui.ctaA}<em>{ui.ctaEm}</em>{ui.ctaB}
       </h2>
       <p className="lead">{ui.ctaLead}</p>
-      <a className="btn" href={`/${locale}#contact`} style={{ marginTop: 8 }}>{ui.ctaBtn}</a>
+      <a className="btn" href={`/${locale}/contact`} style={{ marginTop: 8 }}>{ui.ctaBtn}</a>
     </section>
   )
 }

@@ -11,10 +11,10 @@ export const homeFr: HomeContent = {
   navLabel: "Menu principal",
   localeLabel: "Langue",
   nav: [
-    { label: "Solutions", href: "/tr/solutions/" },
+    { label: "Solutions", href: "/tr/solutions/salesforce-crm/" },
     { label: "Produits", href: "/tr/products/" },
-    { label: "Réalisations", href: "/tr/work/" },
-    { label: "Blog", href: "/tr/blog/" },
+    { label: "Réalisations", href: "/tr/projects/" },
+    { label: "Blog", href: "/tr/blogs/" },
     { label: "À propos", href: "/tr/about/" },
   ],
   menuLabel: "Menu",

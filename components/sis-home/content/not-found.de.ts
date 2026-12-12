@@ -7,7 +7,7 @@ export const notFoundDe: NotFoundContent = {
   titleEnd: " gebaut.",
   lead: "Der Link kann alt sein, oder die Adresse wurde falsch geschrieben. Wir finden gemeinsam, was Sie gesucht haben.",
   primary: { label: "Zur Startseite", href: "/tr/" },
-  secondary: { label: "Lösungen ansehen", href: "/tr/solutions/" },
+  secondary: { label: "Lösungen ansehen", href: "/tr/solutions/salesforce-crm/" },
   terminal: {
     pathFallback: "/de/",
     statusLabel: "status:",
