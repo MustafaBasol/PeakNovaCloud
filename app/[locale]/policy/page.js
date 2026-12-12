@@ -1,10 +1,14 @@
 
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
+import CookieSettingsButton from '@/components/analytics/CookieSettingsButton';
+import { gaId } from '@/libs/analytics';
 import Footer from '@/components/footer/Footer';
 import '@/components/sf-projects/sf-projects.css';
 
 export default async function PrivacyPolicy() {
   const t = await getTranslations('PrivacyPolicy');
+  const locale = await getLocale();
+  const analytics = Boolean(gaId());
 
   return (
     <div className="pj">
@@ -12,7 +16,6 @@ export default async function PrivacyPolicy() {
       <h1 className="text-3xl font-bold mb-4">{t('title')}</h1>
       <p className="text-sm mb-6">{t('lastUpdated')}</p>
       <p className="mb-4">{t('description')}</p>
-      <p className="mb-4">{t('agreement')}</p>
       
       <h2 className="text-2xl font-semibold mt-6 mb-4">{t('interpretationTitle')}</h2>
       <h3 className="text-xl font-semibold mt-4 mb-2">{t('interpretationSubtitle')}</h3>
@@ -51,18 +54,28 @@ export default async function PrivacyPolicy() {
         <li>{t('usageData')}</li>
       </ul>
 
-      <h3 className="text-xl font-semibold mt-4 mb-2">{t('trackingTitle')}</h3>
-      <p className="mb-4">{t('trackingText')}</p>
+      <h2 id="cerezler" className="text-2xl font-semibold mt-6 mb-4">{t('trackingTitle')}</h2>
+      <p className="mb-4">{t(analytics ? 'trackingTextAnalytics' : 'trackingText')}</p>
       <ul className="list-disc list-inside mb-6">
         <li>
-          <strong>{t('cookiesLabel')}</strong> {t('cookiesDescription')}
+          <strong>{t('cookieLangLabel')}</strong> {t('cookieLang')}
         </li>
         <li>
-          <strong>{t('webBeaconsLabel')}</strong> {t('webBeaconsDescription')}
+          <strong>{t('cookieAdminLabel')}</strong> {t('cookieAdmin')}
         </li>
+        {analytics ? (
+          <>
+            <li>
+              <strong>{t('cookieGaLabel')}</strong> {t('cookieGa')}
+            </li>
+            <li>
+              <strong>{t('cookieConsentLabel')}</strong> {t('cookieConsent')}
+            </li>
+          </>
+        ) : null}
       </ul>
-
       <p className="mb-4">{t('cookiesTypes')}</p>
+      {analytics ? <p className="mb-4"><CookieSettingsButton locale={locale} className="btn" /></p> : null}
       <h2 className="text-2xl font-semibold mt-6 mb-4">{t('useOfDataTitle')}</h2>
       <p className="mb-4">{t('useOfDataText')}</p>
       <ul className="list-disc list-inside mb-6">

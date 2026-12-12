@@ -1,7 +1,6 @@
 import React from 'react'
 import { getLocale } from 'next-intl/server'
 import Footer from '@/components/footer/Footer'
-import CookieAccepter from '@/components/CookieAccepter'
 import BlogCards from '@/components/sf-blog/BlogCards'
 import { Cta } from '@/components/sf-projects/SfShared'
 import { getBlogs, getPageMetadata } from '@/libs/serverData'
@@ -35,7 +34,6 @@ export default async function Blog() {
         </section>
         <Cta ui={ctaUi} locale={locale} />
       </div>
-      <CookieAccepter locale={locale} />
       <Footer color="var(--white)" />
     </div>
   )

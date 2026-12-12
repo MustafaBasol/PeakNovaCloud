@@ -40,7 +40,6 @@ export default function SfCaseDetail({ ui, item, locale }) {
     [ui.meta.sector, item.sector],
     [ui.meta.sf, item.salesforce],
     [ui.meta.integ, item.integration],
-    [ui.meta.duration, item.duration],
   ]
   return (
     <>
@@ -73,7 +72,7 @@ export default function SfCaseDetail({ ui, item, locale }) {
                 <div className="mets">
                   {item.metrics.map(([k, v]) => <div className="met" key={k}><span>{k}</span><b>{v}</b></div>)}
                 </div>
-                <p className="note">{item.note}</p>
+                {item.note && <p className="note">{item.note}</p>}
               </div>
             </div>
           </div>

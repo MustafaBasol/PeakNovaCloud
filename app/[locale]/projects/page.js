@@ -1,8 +1,8 @@
 import React from 'react'
-import Link from 'next/link'
 import { getLocale } from 'next-intl/server'
 import Footer from '@/components/footer/Footer'
-import SfProjectsList from '@/components/sf-projects/SfProjectsList'
+import SectionNav from '@/components/sf-projects/SectionNav'
+import SfCard from '@/components/sf-projects/SfCard'
 import { Cta, sfFontClass } from '@/components/sf-projects/SfShared'
 import { getPageMetadata } from '@/libs/serverData'
 import { getSfProjects } from '@/libs/sfProjects'
@@ -12,16 +12,15 @@ export async function generateMetadata({ params }) {
   return getPageMetadata(locale, 'home')
 }
 
-export default async function ProjectPage({ searchParams }) {
+export default async function ProjectPage() {
   const locale = await getLocale()
-  const { area: wanted } = await searchParams
-  const { ui, items, filters, areas, area } = getSfProjects(locale, wanted)
+  const { ui, sections } = getSfProjects(locale)
 
   return (
     <div>
       <div className={`pj ${sfFontClass}`}>
         <section className="top" aria-labelledby="pj-title">
-          <nav className="crumb" aria-label="Breadcrumb"><a href={`/${locale}/projects`}>{ui.crumbRoot}</a>{ui.crumbCurrent ? <><span aria-hidden="true">/</span><span>{ui.crumbCurrent}</span></> : null}</nav>
+          <nav className="crumb" aria-label="Breadcrumb"><span>{ui.crumbRoot}</span></nav>
           <div className="thead">
             <p className="kick"><b />{ui.kicker}</p>
             <h1 id="pj-title">{ui.titleA}<em>{ui.titleEm}</em>{ui.titleB}</h1>
@@ -33,15 +32,24 @@ export default async function ProjectPage({ searchParams }) {
               <span>{ui.kindsNote}</span>
             </div>
           </div>
-          <nav className="areas" aria-label={ui.filterLabel}>
-            {areas.map((a) => (
-              <Link key={a.id} href={a.id === 'all' ? `/${locale}/projects` : `/${locale}/projects?area=${a.id}`} scroll={false} aria-current={a.id === area ? 'page' : undefined}>
-                {a.label}<sup>{a.count}</sup>
-              </Link>
-            ))}
-          </nav>
-          <SfProjectsList key={area} ui={ui} items={items} filters={filters} area={area} locale={locale} />
         </section>
+        <SectionNav label={ui.sectionsLabel} sections={sections.map((s) => ({ id: s.id, label: s.label, count: s.items.length }))} />
+        {sections.map((s, n) => (
+          <section key={s.id} className="ch" id={`b-${s.id}`} aria-labelledby={`h-${s.id}`}>
+            <div className="wrap">
+              <header className="shd">
+                <p className="kick"><b />{ui.section} 0{n + 1} · {s.items.length} {s.items.length === 1 && locale !== 'tr' ? 'case' : ui.count}</p>
+                <h2 className="h2" id={`h-${s.id}`}>{s.title[0]}<em>{s.title[1]}</em>{s.title[2]}</h2>
+                <div className="sdesc"><p className="lead">{s.lead}</p></div>
+              </header>
+              <div className={s.items.length > 1 ? 'pair' : undefined}>
+                {s.items.map((c) => (
+                  <SfCard key={c.slug} ui={ui} item={c} locale={locale} className={s.items.length > 1 ? '' : s.id === 'automation' ? 'solo right' : 'solo left'} />
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
         <Cta ui={ui} locale={locale} />
       </div>
       <Footer color="var(--white)" />

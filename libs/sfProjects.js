@@ -33,8 +33,8 @@ const archDoc = {
 const base = [
   {
     slug: 'danisan-yolculugu',
-    areas: ['salesforce', 'ai-agents', 'ai-solutions', 'automation', 'integrations'],
-    filters: ['agentforce', 'sales', 'service', 'flow', 'integration'],
+    section: 'salesforce',
+    tags: ['ai-solutions', 'integrations'],
     kind: 'client',
     featured: true,
     steps: [
@@ -49,8 +49,8 @@ const base = [
   },
   {
     slug: 'sikayet-yonetimi',
-    areas: ['salesforce', 'ai-agents'],
-    filters: ['agentforce', 'service'],
+    section: 'ai-agents',
+    tags: [],
     kind: 'client',
     steps: [
       step('chat', NAVY, ['Şikâyet', 'Complaint']),
@@ -61,8 +61,8 @@ const base = [
   },
   {
     slug: 'tedarikci-performansi',
-    areas: ['salesforce', 'automation'],
-    filters: ['sales', 'flow'],
+    section: 'automation',
+    tags: [],
     kind: 'client',
     steps: [
       step('users', NAVY, ['Tedarikçi', 'Supplier']),
@@ -74,8 +74,8 @@ const base = [
   },
   {
     slug: 'buyuk-dosya-paylasimi',
-    areas: ['salesforce', 'custom-software', 'integrations'],
-    filters: ['experience', 'integration'],
+    section: 'custom-software',
+    tags: ['integrations'],
     kind: 'client',
     steps: [
       step('users', NAVY, ['Tedarikçi', 'Supplier']),
@@ -87,8 +87,8 @@ const base = [
   },
   {
     slug: 'siparis-ajani',
-    areas: ['salesforce', 'ai-agents', 'integrations'],
-    filters: ['agentforce', 'data', 'integration'],
+    section: 'ai-agents',
+    tags: ['integrations'],
     kind: 'sample',
     steps: [
       step('chat', NAVY, ['Bayi', 'Dealer']),
@@ -100,35 +100,34 @@ const base = [
   },
 ]
 
-// Work page sections, in the same order as the "Çözümler" menu. `salesforce` keeps the design's own headline.
-const AREAS = [
-  { id: 'all', tr: ['Tümü', 'Neler ', 'kurduk', '?'], en: ['All', 'What have we ', 'built', '?'] },
-  { id: 'salesforce', tr: ['Salesforce ve CRM'], en: ['Salesforce and CRM'] },
-  { id: 'ai-agents', tr: ['AI ajanları', 'Ajanlarla ', 'ne', ' kurduk?'], en: ['AI agents', 'What have we built with ', 'agents', '?'] },
-  { id: 'ai-solutions', tr: ['AI çözümleri', 'Yapay zekayla ', 'ne', ' kurduk?'], en: ['AI solutions', 'What have we built with ', 'AI', '?'] },
-  { id: 'automation', tr: ['Otomasyon', 'Neyi ', 'otomatikleştirdik', '?'], en: ['Automation', 'What have we ', 'automated', '?'] },
-  { id: 'custom-software', tr: ['Özel yazılım ve SaaS', 'Hangi ', 'yazılımı', ' kurduk?'], en: ['Custom software and SaaS', 'What ', 'software', ' have we built?'] },
-  { id: 'integrations', tr: ['Entegrasyon ve veri', 'Neyi ', 'birbirine', ' bağladık?'], en: ['Integration and data', 'What have we ', 'connected', '?'] },
+// Page sections, in the same order as the "Çözümler" menu; titles are [before, italic, after].
+const SECTIONS = [
+  { id: 'salesforce', tr: ['Salesforce ve CRM', ['Salesforce ', 've CRM', ''], 'Ekiplerin gerçekten kullandığı kurulum ve toparlama.'], en: ['Salesforce and CRM', ['Salesforce ', 'and CRM', ''], 'Implementation and clean-up that teams actually use.'] },
+  { id: 'ai-agents', tr: ['AI ajanları', ['AI ', 'ajanları', ''], 'Yanıt veren, ayıklayan ve gerektiğinde işi bir kişiye devreden ajanlar.'], en: ['AI agents', ['AI ', 'agents', ''], 'Agents that answer, triage and hand over to a person when needed.'] },
+  { id: 'automation', tr: ['Otomasyon', ['', 'Otomasyon', ''], 'Kaydı, yeniden denemesi ve sahibi olan akışlar.'], en: ['Automation', ['', 'Automation', ''], 'Flows with logging, retries and an owner.'] },
+  { id: 'custom-software', tr: ['Özel yazılım ve SaaS', ['Özel yazılım ', 've SaaS', ''], 'Veri modelinden arayüze üretime hazır platformlar.'], en: ['Custom software and SaaS', ['Custom software ', 'and SaaS', ''], 'Production-ready platforms, from data model to interface.'] },
 ]
+
+const TAGS = {
+  'ai-solutions': ['AI çözümleri', 'AI solutions'],
+  integrations: ['Entegrasyon ve veri', 'Integration and data'],
+}
 
 const tr = {
   ui: {
-    crumbRoot: 'Çalışmalar', crumbCurrent: 'Salesforce', kicker: 'Salesforce çalışmaları',
-    titleA: "Salesforce'ta ", titleEm: 'ne', titleB: ' kurduk?',
-    lead: 'Her çalışma aynı yapıyla anlatılır: sorun, yaklaşım, mimari ve ölçülen sonuç. Türü de her kartta açıkça yazar.',
+    crumbRoot: 'Çalışmalar', crumbCurrent: 'Vaka', kicker: 'Çalışmalarımız',
+    sectionsLabel: 'Bölümler', section: 'Bölüm', count: 'çalışma',
+    titleA: 'Neler ', titleEm: 'kurduk', titleB: '?',
+    lead: 'Her çalışma aynı yapıyla anlatılır: sorun, yaklaşım, mimari ve sonuç. Türü de her kartta açıkça yazar.',
     kinds: { client: 'Müşteri işi', own: 'Kendi ürünümüz', sample: 'Örnek senaryo' },
     kindsNote: 'Örnek senaryolar gerçek bir projeyi değil, nasıl çalıştığımızı gösterir.',
-    filterLabel: 'Çalışmaları filtrele', listLabel: 'Çalışma listesi', all: 'Tümü',
+    listLabel: 'Çalışma listesi',
     read: 'Vakayı okuyun', caseKicker: 'Vaka sayfası',
-    meta: { kind: 'Tür', sector: 'Sektör', sf: 'Salesforce', integ: 'Entegrasyon', duration: 'Süre' },
+    meta: { kind: 'Tür', sector: 'Sektör', sf: 'Salesforce', integ: 'Entegrasyon' },
     problem: 'Sorun', approach: 'Yaklaşım', arch: 'Mimari', result: 'Sonuç',
     ctaA: 'Sıradaki dönüşüm ', ctaEm: 'sizin', ctaB: ' olabilir.',
-    ctaLead: "Salesforce'ta çözmek istediğiniz süreci anlatın. Size net bir sonraki adımla dönelim.",
+    ctaLead: "Çözmek istediğiniz süreci anlatın. Size net bir sonraki adımla dönelim.",
     ctaBtn: 'Projenizi anlatın', back: 'Tüm çalışmalar',
-  },
-  filters: {
-    agentforce: 'Agentforce', sales: 'Sales Cloud', service: 'Service Cloud', flow: 'Flow',
-    experience: 'Experience Cloud', data: 'Data 360', integration: 'Entegrasyon',
   },
   cases: {
     'danisan-yolculugu': {
@@ -140,12 +139,13 @@ const tr = {
       lead: 'Bir danışmanlık firmasının danışanlarıyla yürüttüğü işi adımlara böldük. Belgeler geldikçe süreç kendiliğinden ilerliyor, danışman yalnızca gerektiği anda devreye giriyor.',
       salesforce: 'Sales Cloud, Service Cloud, Flow, Agentforce',
       integration: 'Outlook, web formu (Web-to-Lead)',
-      duration: '[PROJE SÜRESİ]',
+    
       problem: 'Her danışanın yolculuğu farklı belgelerle ve farklı sırayla ilerliyordu. Takip, danışmanların e-posta kutusunda yürüyordu; iş büyüdükçe kimin hangi adımda beklediğini görmek zorlaşıyordu.',
       approach: 'Danışanın yolculuğunu net adımlara ve her adımın beklediği belgelere böldük. Web formundan gelen başvurular Sales Cloud’a lead olarak düşüyor. Danışanın Outlook ile gönderdiği belgeler entegrasyonla Salesforce’a alınıyor; Agentforce belgenin türünü ve içeriğini tanıyor. Flow, gelen belgeye göre süreçteki ilgili adımı ilerletiyor ve Agentforce ile birlikte danışmanı bilgilendiriyor. Danışan talepleri Service Cloud’da izleniyor.',
       archLabel: 'Akış: web formu Sales Cloud’da lead oluşturur; Outlook’tan gelen belgeyi Agentforce tanır, belge türüne göre Flow süreç adımını ilerletir, Agentforce ve Flow danışmanı bilgilendirir; danışan talepleri Service Cloud’da izlenir.',
-      metrics: [['Belge başına işlem süresi', '[ÖNCE → SONRA]'], ['Otomatik ilerleyen adımlar', '[ORAN]'], ['Danışman başına danışan', '[ÖNCE → SONRA]']],
-      note: 'Süreç artık yönetilebilir ve ölçeklenebilir: yeni bir danışan, yeni bir el işi anlamına gelmiyor. Rakamlar müşterinin yazılı onayıyla eklenecek.',
+      metrics: [['Akıştaki adım', '6'], ['Başvuru ve belge kanalı', '2'], ['Salesforce bileşeni', '4']],
+      note: 'Süreç artık yönetilebilir ve ölçeklenebilir: yeni bir danışan, yeni bir el işi anlamına gelmiyor.',
+      highlight: ['6', 'adımlı tek akış'],
     },
     'sikayet-yonetimi': {
       sector: 'Emlak · günlük kiralama',
@@ -153,10 +153,11 @@ const tr = {
       summary: 'Müşteri şikâyetleri Service Cloud’da vakaya dönüşüyor. Agentforce şikâyeti anlayıp çözüme taşıyor, her adım vakada izleniyor.',
       clouds: ['Agentforce', 'Service Cloud', 'Vaka yönetimi'],
       hero: ['Şikâyetleri ', 'çözüme', ' taşıyan vaka yönetimi.'],
-      salesforce: 'Service Cloud, Agentforce', integration: '—', duration: '[PROJE SÜRESİ]',
+      salesforce: 'Service Cloud, Agentforce', integration: '—',
       approach: 'Müşteri şikâyetleri Service Cloud’da vakaya dönüşüyor. Agentforce şikâyeti anlayıp çözüme taşıyor, her adım vakada izleniyor.',
-      metrics: [['Vaka çözüm süresi', '[ÖNCE → SONRA]'], ['Ajanın çözdüğü vakalar', '[ORAN]'], ['İlk yanıt süresi', '[ÖNCE → SONRA]']],
-      note: 'Rakamlar müşterinin yazılı onayıyla eklenecek.',
+      metrics: [['Vakada izlenen adım', '%100'], ['Şikâyetten çözüme adım', '4'], ['Salesforce bileşeni', '2']],
+      note: '',
+      highlight: ['%100', 'adım vakada izlenir'],
     },
     'tedarikci-performansi': {
       sector: 'Üretim ve perakende · Birleşik Krallık',
@@ -164,10 +165,11 @@ const tr = {
       summary: 'Doğalgaz borusu üreten ve satan bir firmanın çok sayıda tedarikçisinin satışları ve performansı tek yerde. Hesap değerleme süreci lead scoring ve Flow ile kurala bağlandı.',
       clouds: ['Sales Cloud', 'Flow', 'Lead scoring'],
       hero: ['Tedarikçi performansını ', 'tek yerde', ' topladık.'],
-      salesforce: 'Sales Cloud, Flow', integration: '—', duration: '[PROJE SÜRESİ]',
+      salesforce: 'Sales Cloud, Flow', integration: '—',
       approach: 'Doğalgaz borusu üreten ve satan bir firmanın çok sayıda tedarikçisinin satışları ve performansı tek yerde. Hesap değerleme süreci lead scoring ve Flow ile kurala bağlandı.',
-      metrics: [['Değerleme süresi', '[ÖNCE → SONRA]'], ['Kurala bağlı değerleme', '[ORAN]'], ['Tedarikçi sayısı', '[SAYI]']],
-      note: 'Rakamlar müşterinin yazılı onayıyla eklenecek.',
+      metrics: [['Akıştaki adım', '5'], ['Satış ve performans ekranı', 'Tek'], ['Salesforce bileşeni', '2']],
+      note: '',
+      highlight: ['5', 'adımda tedarikçiden değerlemeye'],
     },
     'buyuk-dosya-paylasimi': {
       sector: 'Depo danışmanlığı ve otomasyon',
@@ -175,10 +177,11 @@ const tr = {
       summary: 'Müşteri ve tedarikçilerin ortak, çok büyük dosyaları için Box entegrasyonlu bir LWC bileşeni geliştirdik. Bileşen Experience Cloud sitesinde çalışıyor; özel bir uygulamayla dosyalar kayda ve erişim yetkisine göre paylaşılıyor.',
       clouds: ['Experience Cloud', 'LWC', 'Box entegrasyonu', 'Özel uygulama'],
       hero: ['Büyük dosyaları ', 'güvenle', ' paylaşıyoruz.'],
-      salesforce: 'Experience Cloud, LWC', integration: 'Box', duration: '[PROJE SÜRESİ]',
+      salesforce: 'Experience Cloud, LWC', integration: 'Box',
       approach: 'Müşteri ve tedarikçilerin ortak, çok büyük dosyaları için Box entegrasyonlu bir LWC bileşeni geliştirdik. Bileşen Experience Cloud sitesinde çalışıyor; özel bir uygulamayla dosyalar kayda ve erişim yetkisine göre paylaşılıyor.',
-      metrics: [['Paylaşılan dosya boyutu', '[BOYUT]'], ['Erişim talepleri', '[ÖNCE → SONRA]'], ['Aktif tedarikçi', '[SAYI]']],
-      note: 'Rakamlar müşterinin yazılı onayıyla eklenecek.',
+      metrics: [['Akıştaki adım', '5'], ['Bir araya gelen teknoloji', '3'], ['Erişim', 'Yetkiye göre']],
+      note: '',
+      highlight: ['3', 'teknoloji tek paylaşım akışında'],
     },
     'siparis-ajani': {
       sector: 'B2B dağıtım',
@@ -186,32 +189,30 @@ const tr = {
       summary: 'Bayi siparişlerini Slack ve web üzerinden alan bir Agentforce ajanı. Müşteri bağlamı Data 360’tan, güncel stok bir MCP sunucusu üzerinden ERP’den geliyor; indirim kuralları Agent Script ile kesin kurala bağlı.',
       clouds: ['Agentforce', 'Data 360', 'MCP', 'Agent Script', 'Slack'],
       hero: ['Stoğu ve fiyatı ', 'bilen', ' bir sipariş ajanı.'],
-      salesforce: 'Agentforce, Data 360', integration: 'ERP (MCP), Slack', duration: 'Örnek senaryo',
+      salesforce: 'Agentforce, Data 360', integration: 'ERP (MCP), Slack',
       approach: 'Bayi siparişlerini Slack ve web üzerinden alan bir Agentforce ajanı. Müşteri bağlamı Data 360’tan, güncel stok bir MCP sunucusu üzerinden ERP’den geliyor; indirim kuralları Agent Script ile kesin kurala bağlı.',
-      metrics: [['Sipariş alma süresi', '[HEDEF]'], ['Stok hatası', '[HEDEF]'], ['Ajanın tamamladığı sipariş', '[HEDEF]']],
+      metrics: [['Akıştaki adım', '5'], ['Sipariş kanalı', '2'], ['İndirim kuralı', 'Kesin']],
       note: 'Bu bir örnek senaryodur; gerçek bir projeyi değil, çalışma biçimimizi gösterir.',
+      highlight: ['5', 'adımda bayiden siparişe'],
     },
   },
 }
 
 const en = {
   ui: {
-    crumbRoot: 'Work', crumbCurrent: 'Salesforce', kicker: 'Salesforce work',
-    titleA: 'What have we built on ', titleEm: 'Salesforce', titleB: '?',
-    lead: 'Every piece of work is told the same way: problem, approach, architecture and measured result. The type is stated clearly on every card.',
+    crumbRoot: 'Work', crumbCurrent: 'Case', kicker: 'Our work',
+    sectionsLabel: 'Sections', section: 'Section', count: 'cases',
+    titleA: 'What have we ', titleEm: 'built', titleB: '?',
+    lead: 'Every piece of work is told the same way: problem, approach, architecture and result. The type is stated clearly on every card.',
     kinds: { client: 'Client work', own: 'Our own product', sample: 'Sample scenario' },
     kindsNote: 'Sample scenarios show how we work, not a real project.',
-    filterLabel: 'Filter work', listLabel: 'Work list', all: 'All',
+    listLabel: 'Work list',
     read: 'Read the case', caseKicker: 'Case study',
-    meta: { kind: 'Type', sector: 'Industry', sf: 'Salesforce', integ: 'Integration', duration: 'Duration' },
+    meta: { kind: 'Type', sector: 'Industry', sf: 'Salesforce', integ: 'Integration' },
     problem: 'Problem', approach: 'Approach', arch: 'Architecture', result: 'Result',
     ctaA: 'Your process could be ', ctaEm: 'next', ctaB: '.',
-    ctaLead: 'Tell us which process you want to solve in Salesforce. We will come back with a clear next step.',
+    ctaLead: 'Tell us which process you want to solve. We will come back with a clear next step.',
     ctaBtn: 'Tell us about your project', back: 'All work',
-  },
-  filters: {
-    agentforce: 'Agentforce', sales: 'Sales Cloud', service: 'Service Cloud', flow: 'Flow',
-    experience: 'Experience Cloud', data: 'Data 360', integration: 'Integration',
   },
   cases: {
     'danisan-yolculugu': {
@@ -223,12 +224,13 @@ const en = {
       lead: 'We split a consulting firm’s client work into steps. As documents arrive the process moves on by itself, and the advisor steps in only when needed.',
       salesforce: 'Sales Cloud, Service Cloud, Flow, Agentforce',
       integration: 'Outlook, web form (Web-to-Lead)',
-      duration: '[PROJECT DURATION]',
+    
       problem: 'Each client’s journey ran on different documents in a different order. Tracking lived in advisors’ inboxes; as the work grew, it became hard to see who was waiting at which step.',
       approach: 'We split the client journey into clear steps and the documents each step waits for. Web form submissions land in Sales Cloud as leads. Documents clients send by Outlook are brought into Salesforce through the integration; Agentforce recognises the type and content. Flow advances the relevant step based on the document and, with Agentforce, notifies the advisor. Client requests are tracked in Service Cloud.',
       archLabel: 'Flow: a web form creates a lead in Sales Cloud; Agentforce recognises a document from Outlook, Flow advances the process step by document type, Agentforce and Flow notify the advisor; client requests are tracked in Service Cloud.',
-      metrics: [['Handling time per document', '[BEFORE → AFTER]'], ['Steps advanced automatically', '[RATE]'], ['Clients per advisor', '[BEFORE → AFTER]']],
-      note: 'The process is now manageable and scalable: a new client no longer means new manual work. Figures will be added with the client’s written approval.',
+      metrics: [['Steps in the flow', '6'], ['Intake channels', '2'], ['Salesforce components', '4']],
+      note: 'The process is now manageable and scalable: a new client no longer means new manual work.',
+      highlight: ['6', 'steps in one flow'],
     },
     'sikayet-yonetimi': {
       sector: 'Real estate · short-term rental',
@@ -236,10 +238,11 @@ const en = {
       summary: 'Customer complaints become cases in Service Cloud. Agentforce understands the complaint and takes it to resolution, with every step tracked on the case.',
       clouds: ['Agentforce', 'Service Cloud', 'Case management'],
       hero: ['Case management that takes complaints to ', 'resolution', '.'],
-      salesforce: 'Service Cloud, Agentforce', integration: '—', duration: '[PROJECT DURATION]',
+      salesforce: 'Service Cloud, Agentforce', integration: '—',
       approach: 'Customer complaints become cases in Service Cloud. Agentforce understands the complaint and takes it to resolution, with every step tracked on the case.',
-      metrics: [['Case resolution time', '[BEFORE → AFTER]'], ['Cases resolved by the agent', '[RATE]'], ['First response time', '[BEFORE → AFTER]']],
-      note: 'Figures will be added with the client’s written approval.',
+      metrics: [['Steps tracked on the case', '100%'], ['Steps from complaint to resolution', '4'], ['Salesforce components', '2']],
+      note: '',
+      highlight: ['100%', 'of steps tracked on the case'],
     },
     'tedarikci-performansi': {
       sector: 'Manufacturing and retail · United Kingdom',
@@ -247,10 +250,11 @@ const en = {
       summary: 'Sales and performance for the many suppliers of a natural gas pipe manufacturer, in one place. Account rating is rule-based through lead scoring and Flow.',
       clouds: ['Sales Cloud', 'Flow', 'Lead scoring'],
       hero: ['Supplier performance, ', 'in one place', '.'],
-      salesforce: 'Sales Cloud, Flow', integration: '—', duration: '[PROJECT DURATION]',
+      salesforce: 'Sales Cloud, Flow', integration: '—',
       approach: 'Sales and performance for the many suppliers of a natural gas pipe manufacturer, in one place. Account rating is rule-based through lead scoring and Flow.',
-      metrics: [['Rating time', '[BEFORE → AFTER]'], ['Rule-based ratings', '[RATE]'], ['Suppliers covered', '[COUNT]']],
-      note: 'Figures will be added with the client’s written approval.',
+      metrics: [['Steps in the flow', '5'], ['Sales and performance view', 'One'], ['Salesforce components', '2']],
+      note: '',
+      highlight: ['5', 'steps from supplier to rating'],
     },
     'buyuk-dosya-paylasimi': {
       sector: 'Warehouse consulting and automation',
@@ -258,10 +262,11 @@ const en = {
       summary: 'We built a Box-integrated LWC component for the very large files customers and suppliers share. It runs on an Experience Cloud site; a custom app shares files by record and access permission.',
       clouds: ['Experience Cloud', 'LWC', 'Box integration', 'Custom app'],
       hero: ['Sharing large files, ', 'securely', '.'],
-      salesforce: 'Experience Cloud, LWC', integration: 'Box', duration: '[PROJECT DURATION]',
+      salesforce: 'Experience Cloud, LWC', integration: 'Box',
       approach: 'We built a Box-integrated LWC component for the very large files customers and suppliers share. It runs on an Experience Cloud site; a custom app shares files by record and access permission.',
-      metrics: [['Shared file size', '[SIZE]'], ['Access requests', '[BEFORE → AFTER]'], ['Active suppliers', '[COUNT]']],
-      note: 'Figures will be added with the client’s written approval.',
+      metrics: [['Steps in the flow', '5'], ['Technologies combined', '3'], ['Access', 'By permission']],
+      note: '',
+      highlight: ['3', 'technologies in one sharing flow'],
     },
     'siparis-ajani': {
       sector: 'B2B distribution',
@@ -269,17 +274,18 @@ const en = {
       summary: 'An Agentforce agent that takes dealer orders over Slack and the web. Customer context comes from Data 360, live stock from the ERP through an MCP server; discount rules are fixed with Agent Script.',
       clouds: ['Agentforce', 'Data 360', 'MCP', 'Agent Script', 'Slack'],
       hero: ['An order agent that ', 'knows', ' stock and price.'],
-      salesforce: 'Agentforce, Data 360', integration: 'ERP (MCP), Slack', duration: 'Sample scenario',
+      salesforce: 'Agentforce, Data 360', integration: 'ERP (MCP), Slack',
       approach: 'An Agentforce agent that takes dealer orders over Slack and the web. Customer context comes from Data 360, live stock from the ERP through an MCP server; discount rules are fixed with Agent Script.',
-      metrics: [['Order intake time', '[TARGET]'], ['Stock errors', '[TARGET]'], ['Orders completed by the agent', '[TARGET]']],
+      metrics: [['Steps in the flow', '5'], ['Order channels', '2'], ['Discount rules', 'Fixed']],
       note: 'This is a sample scenario; it shows how we work, not a real project.',
+      highlight: ['5', 'steps from dealer to order'],
     },
   },
 }
 
 const dictionaries = { tr, en, fr: en }
 
-export function getSfProjects(locale, areaId = 'all') {
+export function getSfProjects(locale) {
   const idx = locale === 'tr' ? 0 : 1
   const dict = dictionaries[locale] || en
   const items = base.map((b) => {
@@ -287,6 +293,7 @@ export function getSfProjects(locale, areaId = 'all') {
     return {
       ...b,
       ...c,
+      tags: b.tags.map((t) => TAGS[t][idx]),
       steps: b.steps.map((s) => ({ ...s, label: s.label[idx] })),
       arch: b.arch && {
         ...b.arch,
@@ -296,31 +303,10 @@ export function getSfProjects(locale, areaId = 'all') {
       },
     }
   })
-  const ids = ['agentforce', 'sales', 'service', 'flow', 'experience', 'data', 'integration']
-  const filters = [{ id: 'all', label: dict.ui.all, count: items.length }].concat(
-    ids.map((id) => ({ id, label: dict.filters[id], count: items.filter((i) => i.filters.includes(id)).length }))
-  )
-  const lang = locale === 'tr' ? 'tr' : 'en'
-  const current = AREAS.find((a) => a.id === areaId) || AREAS[0]
-  const areas = AREAS.map((a) => ({
-    id: a.id,
-    label: a[lang][0],
-    count: a.id === 'all' ? items.length : items.filter((i) => i.areas.includes(a.id)).length,
-  }))
-  let ui = dict.ui
-  if (current.id !== 'salesforce') {
-    const [label, titleA, titleEm, titleB] = current[lang]
-    const root = lang === 'tr' ? 'Çalışmalarımız' : 'Our work'
-    ui = {
-      ...ui,
-      crumbCurrent: current.id === 'all' ? '' : label,
-      kicker: current.id === 'all' ? root : label,
-      titleA, titleEm, titleB,
-      ctaLead: lang === 'tr'
-        ? 'Çözmek istediğiniz süreci anlatın. Size net bir sonraki adımla dönelim.'
-        : 'Tell us which process you want to solve. We will come back with a clear next step.',
-    }
-  }
+  const sections = SECTIONS.map((x) => {
+    const [label, title, lead] = x[idx ? 'en' : 'tr']
+    return { id: x.id, label, title, lead, items: items.filter((i) => i.section === x.id) }
+  })
 
-  return { ui, items, filters, areas, area: current.id }
+  return { ui: dict.ui, items, sections }
 }

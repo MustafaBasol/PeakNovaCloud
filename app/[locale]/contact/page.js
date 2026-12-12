@@ -1,6 +1,5 @@
 import { getLocale } from 'next-intl/server'
 import Footer from '@/components/footer/Footer'
-import CookieAccepter from '@/components/CookieAccepter'
 import ContactForm from '@/components/sf-pages/ContactForm'
 import '@/components/sf-projects/sf-projects.css'
 import { getPage } from '@/libs/serverData'
@@ -38,7 +37,6 @@ export default async function ContactPage() {
           </div>
         </section>
       </div>
-      <CookieAccepter locale={locale} />
       <Footer color="var(--white)" />
     </main>
   )

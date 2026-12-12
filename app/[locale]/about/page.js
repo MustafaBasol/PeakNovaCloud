@@ -1,6 +1,5 @@
 import { getLocale } from 'next-intl/server'
 import Footer from '@/components/footer/Footer'
-import CookieAccepter from '@/components/CookieAccepter'
 import { Cta } from '@/components/sf-projects/SfShared'
 import { getAboutData, getPage, getPageMetadata } from '@/libs/serverData'
 import { getSfProjects } from '@/libs/sfProjects'
@@ -50,7 +49,6 @@ export default async function AboutPage() {
         </section>
         <Cta ui={ui} locale={locale} />
       </div>
-      <CookieAccepter locale={locale} />
       <Footer color="var(--white)" />
     </main>
   )

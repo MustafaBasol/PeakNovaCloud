@@ -8,13 +8,13 @@ const isDev = process.env.NODE_ENV !== 'production'
 // Script/style stay permissive for Next's inline bootstrap; the rest is locked down.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://challenges.cloudflare.com`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} https://challenges.cloudflare.com https://www.googletagmanager.com`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https:",
   "media-src 'self' https:",
   "frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://challenges.cloudflare.com",
-  "connect-src 'self' https://challenges.cloudflare.com" + (isDev ? ' ws:' : ''),
+  "connect-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com" + (isDev ? ' ws:' : ''),
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
