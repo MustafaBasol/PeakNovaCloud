@@ -4,12 +4,14 @@ import Footer from '@/components/footer/Footer'
 import SectionNav from '@/components/sf-projects/SectionNav'
 import SfCard from '@/components/sf-projects/SfCard'
 import { Cta, sfFontClass } from '@/components/sf-projects/SfShared'
-import { getPageMetadata } from '@/libs/serverData'
+import { staticSeo } from '@/libs/seo'
 import { getSfProjects } from '@/libs/sfProjects'
+
+const ONE = { tr: 'çalışma', en: 'case', fr: 'réalisation', de: 'Projekt' }
 
 export async function generateMetadata({ params }) {
   const { locale } = await params
-  return getPageMetadata(locale, 'home')
+  return staticSeo(locale, 'projects', '/projects')
 }
 
 export default async function ProjectPage() {
@@ -38,7 +40,7 @@ export default async function ProjectPage() {
           <section key={s.id} className="ch" id={`b-${s.id}`} aria-labelledby={`h-${s.id}`}>
             <div className="wrap">
               <header className="shd">
-                <p className="kick"><b />{ui.section} 0{n + 1} · {s.items.length} {s.items.length === 1 && locale !== 'tr' ? 'case' : ui.count}</p>
+                <p className="kick"><b />{ui.section} 0{n + 1} · {s.items.length} {s.items.length === 1 ? ONE[locale] || ONE.en : ui.count}</p>
                 <h2 className="h2" id={`h-${s.id}`}>{s.title[0]}<em>{s.title[1]}</em>{s.title[2]}</h2>
                 <div className="sdesc"><p className="lead">{s.lead}</p></div>
               </header>

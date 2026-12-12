@@ -2,6 +2,10 @@
 // Ported from the approved design "SfAna.dc.html" (Salesforce ve CRM solution page).
 import { Fragment, useEffect, useState, useSyncExternalStore } from 'react'
 import { EN } from './en'
+import { FR } from './fr'
+import { DE } from './de'
+
+const COPY = { en: EN, fr: FR, de: DE }
 import './sf-solution.css'
 
 const STILL = '(prefers-reduced-motion: reduce)'
@@ -15,7 +19,7 @@ export default function SalesforceSolution({ locale }) {
   const [s, setS] = useState({})
   const reduce = useSyncExternalStore(watchStill, () => window.matchMedia(STILL).matches, () => false)
   const set = (patch) => setS((old) => ({ ...old, ...patch }))
-  const tr = (text) => (locale === 'tr' ? text : EN[text] ?? text)
+  const tr = (text) => (locale === 'tr' ? text : (COPY[locale] || EN)[text] ?? EN[text] ?? text)
 
   useEffect(() => {
     if (reduce) return undefined

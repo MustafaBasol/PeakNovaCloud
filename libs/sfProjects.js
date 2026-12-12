@@ -102,15 +102,15 @@ const base = [
 
 // Page sections, in the same order as the "Çözümler" menu; titles are [before, italic, after].
 const SECTIONS = [
-  { id: 'salesforce', tr: ['Salesforce ve CRM', ['Salesforce ', 've CRM', ''], 'Ekiplerin gerçekten kullandığı kurulum ve toparlama.'], en: ['Salesforce and CRM', ['Salesforce ', 'and CRM', ''], 'Implementation and clean-up that teams actually use.'] },
-  { id: 'ai-agents', tr: ['AI ajanları', ['AI ', 'ajanları', ''], 'Yanıt veren, ayıklayan ve gerektiğinde işi bir kişiye devreden ajanlar.'], en: ['AI agents', ['AI ', 'agents', ''], 'Agents that answer, triage and hand over to a person when needed.'] },
-  { id: 'automation', tr: ['Otomasyon', ['', 'Otomasyon', ''], 'Kaydı, yeniden denemesi ve sahibi olan akışlar.'], en: ['Automation', ['', 'Automation', ''], 'Flows with logging, retries and an owner.'] },
-  { id: 'custom-software', tr: ['Özel yazılım ve SaaS', ['Özel yazılım ', 've SaaS', ''], 'Veri modelinden arayüze üretime hazır platformlar.'], en: ['Custom software and SaaS', ['Custom software ', 'and SaaS', ''], 'Production-ready platforms, from data model to interface.'] },
+  { id: 'salesforce', tr: ['Salesforce ve CRM', ['Salesforce ', 've CRM', ''], 'Ekiplerin gerçekten kullandığı kurulum ve toparlama.'], en: ['Salesforce and CRM', ['Salesforce ', 'and CRM', ''], 'Implementation and clean-up that teams actually use.'], fr: ["Salesforce et CRM", ["Salesforce ", "et CRM", ""], "Une mise en place et une remise en ordre que les équipes utilisent vraiment."], de: ["Salesforce und CRM", ["Salesforce ", "und CRM", ""], "Einführung und Aufräumen, die Teams wirklich nutzen."] },
+  { id: 'ai-agents', tr: ['AI ajanları', ['AI ', 'ajanları', ''], 'Yanıt veren, ayıklayan ve gerektiğinde işi bir kişiye devreden ajanlar.'], en: ['AI agents', ['AI ', 'agents', ''], 'Agents that answer, triage and hand over to a person when needed.'], fr: ["Agents IA", ["Agents ", "IA", ""], "Des agents qui répondent, trient et passent la main à une personne quand il le faut."], de: ["KI-Agenten", ["KI-", "Agenten", ""], "Agenten, die antworten, sortieren und bei Bedarf an Menschen übergeben."] },
+  { id: 'automation', tr: ['Otomasyon', ['', 'Otomasyon', ''], 'Kaydı, yeniden denemesi ve sahibi olan akışlar.'], en: ['Automation', ['', 'Automation', ''], 'Flows with logging, retries and an owner.'], fr: ["Automatisation", ["", "Automatisation", ""], "Des flux avec un journal, une nouvelle tentative et un responsable."], de: ["Automatisierung", ["", "Automatisierung", ""], "Abläufe mit Protokoll, Wiederholung und Verantwortlichen."] },
+  { id: 'custom-software', tr: ['Özel yazılım ve SaaS', ['Özel yazılım ', 've SaaS', ''], 'Veri modelinden arayüze üretime hazır platformlar.'], en: ['Custom software and SaaS', ['Custom software ', 'and SaaS', ''], 'Production-ready platforms, from data model to interface.'], fr: ["Logiciel sur mesure et SaaS", ["Logiciel sur mesure ", "et SaaS", ""], "Des plateformes prêtes pour la production, du modèle de données à l’interface."], de: ["Individualsoftware und SaaS", ["Individualsoftware ", "und SaaS", ""], "Produktionsreife Plattformen, vom Datenmodell bis zur Oberfläche."] },
 ]
 
 const TAGS = {
-  'ai-solutions': ['AI çözümleri', 'AI solutions'],
-  integrations: ['Entegrasyon ve veri', 'Integration and data'],
+  'ai-solutions': { tr: 'AI çözümleri', en: 'AI solutions', fr: 'Solutions IA', de: 'KI-Lösungen' },
+  integrations: { tr: 'Entegrasyon ve veri', en: 'Integration and data', fr: 'Intégration et données', de: 'Integration und Daten' },
 }
 
 const tr = {
@@ -283,28 +283,509 @@ const en = {
   },
 }
 
-const dictionaries = { tr, en, fr: en }
+// French and German copy
+const fr = {
+  "ui": {
+    "crumbRoot": "Réalisations",
+    "crumbCurrent": "Cas",
+    "kicker": "Nos réalisations",
+    "sectionsLabel": "Sections",
+    "section": "Section",
+    "count": "réalisations",
+    "titleA": "Qu’avons-nous ",
+    "titleEm": "construit",
+    "titleB": " ?",
+    "lead": "Chaque réalisation est présentée de la même façon : problème, approche, architecture et résultat. Son type est indiqué sur chaque carte.",
+    "kinds": {
+      "client": "Projet client",
+      "own": "Notre produit",
+      "sample": "Scénario type"
+    },
+    "kindsNote": "Les scénarios types montrent notre façon de travailler, pas un projet réel.",
+    "listLabel": "Liste des réalisations",
+    "read": "Lire le cas",
+    "caseKicker": "Étude de cas",
+    "meta": {
+      "kind": "Type",
+      "sector": "Secteur",
+      "sf": "Salesforce",
+      "integ": "Intégration"
+    },
+    "problem": "Problème",
+    "approach": "Approche",
+    "arch": "Architecture",
+    "result": "Résultat",
+    "ctaA": "Le prochain processus, ",
+    "ctaEm": "le vôtre",
+    "ctaB": " ?",
+    "ctaLead": "Décrivez le processus à résoudre. Nous reviendrons vers vous avec une prochaine étape claire.",
+    "ctaBtn": "Parlez-nous de votre projet",
+    "back": "Toutes les réalisations"
+  },
+  "cases": {
+    "danisan-yolculugu": {
+      "sector": "Services de conseil",
+      "title": "Un parcours client découpé en processus gérables et évolutifs",
+      "summary": "Nous avons découpé en étapes le travail d’un cabinet de conseil avec ses clients. Les formulaires web deviennent des leads, Agentforce reconnaît les documents reçus par Outlook, Flow fait avancer le processus et le conseiller est prévenu au bon moment.",
+      "clouds": [
+        "Sales Cloud",
+        "Service Cloud",
+        "Flow",
+        "Agentforce",
+        "Intégration Outlook",
+        "Web-to-Lead"
+      ],
+      "hero": [
+        "Un processus de conseil devenu un ",
+        "flux",
+        "."
+      ],
+      "salesforce": "Sales Cloud, Service Cloud, Flow, Agentforce",
+      "integration": "Outlook, formulaire web (Web-to-Lead)",
+      "approach": "Nous avons découpé le parcours en étapes claires avec les documents attendus. Les formulaires arrivent dans Sales Cloud comme leads. Les documents envoyés par Outlook sont importés dans Salesforce ; Agentforce en reconnaît le type et le contenu. Flow avance l’étape concernée et, avec Agentforce, prévient le conseiller. Les demandes sont suivies dans Service Cloud.",
+      "metrics": [
+        [
+          "Étapes du flux",
+          "6"
+        ],
+        [
+          "Canaux d’entrée",
+          "2"
+        ],
+        [
+          "Composants Salesforce",
+          "4"
+        ]
+      ],
+      "note": "Le processus est désormais gérable et évolutif : un nouveau client ne signifie plus de nouveau travail manuel.",
+      "highlight": [
+        "6",
+        "étapes dans un seul flux"
+      ],
+      "lead": "Nous avons découpé en étapes le travail d’un cabinet de conseil. Le processus avance à mesure que les documents arrivent ; le conseiller intervient seulement quand il le faut.",
+      "problem": "Chaque parcours client reposait sur des documents différents, dans un ordre différent. Le suivi vivait dans les boîtes mail des conseillers et devenait difficile à lire.",
+      "archLabel": "Flux : un formulaire web crée un lead ; Agentforce reconnaît le document reçu par Outlook, Flow avance l’étape et le conseiller est prévenu."
+    },
+    "sikayet-yonetimi": {
+      "sector": "Immobilier · location à la journée",
+      "title": "Gestion des dossiers qui résout les réclamations avec Agentforce",
+      "summary": "Les réclamations deviennent des dossiers dans Service Cloud. Agentforce comprend la réclamation et la mène à la résolution, chaque étape étant suivie dans le dossier.",
+      "clouds": [
+        "Agentforce",
+        "Service Cloud",
+        "Gestion des dossiers"
+      ],
+      "hero": [
+        "Des réclamations menées à la ",
+        "résolution",
+        "."
+      ],
+      "salesforce": "Service Cloud, Agentforce",
+      "integration": "—",
+      "approach": "Les réclamations deviennent des dossiers dans Service Cloud. Agentforce comprend la réclamation et la mène à la résolution, chaque étape étant suivie dans le dossier.",
+      "metrics": [
+        [
+          "Étapes suivies dans le dossier",
+          "100 %"
+        ],
+        [
+          "Étapes jusqu’à la résolution",
+          "4"
+        ],
+        [
+          "Composants Salesforce",
+          "2"
+        ]
+      ],
+      "note": "",
+      "highlight": [
+        "100 %",
+        "des étapes suivies dans le dossier"
+      ]
+    },
+    "tedarikci-performansi": {
+      "sector": "Industrie et commerce · Royaume-Uni",
+      "title": "Gestion des ventes et de la performance fournisseurs",
+      "summary": "Les ventes et la performance des nombreux fournisseurs d’un fabricant de tuyaux de gaz naturel, réunies en un seul endroit. La notation des comptes suit des règles grâce au lead scoring et à Flow.",
+      "clouds": [
+        "Sales Cloud",
+        "Flow",
+        "Lead scoring"
+      ],
+      "hero": [
+        "La performance fournisseurs ",
+        "en un seul endroit",
+        "."
+      ],
+      "salesforce": "Sales Cloud, Flow",
+      "integration": "—",
+      "approach": "Les ventes et la performance des nombreux fournisseurs sont réunies en un seul endroit. La notation des comptes est encadrée par le lead scoring et Flow.",
+      "metrics": [
+        [
+          "Étapes du flux",
+          "5"
+        ],
+        [
+          "Vue ventes et performance",
+          "Une"
+        ],
+        [
+          "Composants Salesforce",
+          "2"
+        ]
+      ],
+      "note": "",
+      "highlight": [
+        "5",
+        "étapes du fournisseur à la notation"
+      ]
+    },
+    "buyuk-dosya-paylasimi": {
+      "sector": "Conseil en entrepôt et automatisation",
+      "title": "Partage de gros fichiers avec les fournisseurs",
+      "summary": "Pour les très gros fichiers échangés entre clients et fournisseurs, nous avons développé un composant LWC intégré à Box. Il fonctionne sur un site Experience Cloud ; une application dédiée partage les fichiers selon l’enregistrement et les droits.",
+      "clouds": [
+        "Experience Cloud",
+        "LWC",
+        "Intégration Box",
+        "Application sur mesure"
+      ],
+      "hero": [
+        "De gros fichiers partagés ",
+        "en sécurité",
+        "."
+      ],
+      "salesforce": "Experience Cloud, LWC",
+      "integration": "Box",
+      "approach": "Nous avons développé un composant LWC intégré à Box sur un site Experience Cloud ; les fichiers sont partagés selon l’enregistrement et les droits d’accès.",
+      "metrics": [
+        [
+          "Étapes du flux",
+          "5"
+        ],
+        [
+          "Technologies réunies",
+          "3"
+        ],
+        [
+          "Accès",
+          "Selon les droits"
+        ]
+      ],
+      "note": "",
+      "highlight": [
+        "3",
+        "technologies dans un seul flux de partage"
+      ]
+    },
+    "siparis-ajani": {
+      "sector": "Distribution B2B",
+      "title": "Un agent de commande qui connaît le stock et le prix",
+      "summary": "Un agent Agentforce qui prend les commandes des revendeurs via Slack et le web. Le contexte client vient de Data 360, le stock de l’ERP via un serveur MCP ; les règles de remise sont fixées avec Agent Script.",
+      "clouds": [
+        "Agentforce",
+        "Data 360",
+        "MCP",
+        "Agent Script",
+        "Slack"
+      ],
+      "hero": [
+        "Un agent qui ",
+        "connaît",
+        " stock et prix."
+      ],
+      "salesforce": "Agentforce, Data 360",
+      "integration": "ERP (MCP), Slack",
+      "approach": "Un agent Agentforce prend les commandes via Slack et le web. Le contexte client vient de Data 360, le stock de l’ERP via un serveur MCP ; les règles de remise sont fixées avec Agent Script.",
+      "metrics": [
+        [
+          "Étapes du flux",
+          "5"
+        ],
+        [
+          "Canaux de commande",
+          "2"
+        ],
+        [
+          "Règles de remise",
+          "Fixes"
+        ]
+      ],
+      "note": "Ceci est un scénario type ; il montre notre façon de travailler, pas un projet réel.",
+      "highlight": [
+        "5",
+        "étapes du revendeur à la commande"
+      ]
+    }
+  }
+}
+
+const de = {
+  "ui": {
+    "crumbRoot": "Referenzen",
+    "crumbCurrent": "Fall",
+    "kicker": "Unsere Arbeiten",
+    "sectionsLabel": "Abschnitte",
+    "section": "Abschnitt",
+    "count": "Projekte",
+    "titleA": "Was haben wir ",
+    "titleEm": "gebaut",
+    "titleB": "?",
+    "lead": "Jede Arbeit ist gleich aufgebaut: Problem, Vorgehen, Architektur und Ergebnis. Die Art steht auf jeder Karte.",
+    "kinds": {
+      "client": "Kundenprojekt",
+      "own": "Eigenes Produkt",
+      "sample": "Beispielszenario"
+    },
+    "kindsNote": "Beispielszenarien zeigen unsere Arbeitsweise, kein echtes Projekt.",
+    "listLabel": "Liste der Arbeiten",
+    "read": "Fall lesen",
+    "caseKicker": "Fallstudie",
+    "meta": {
+      "kind": "Art",
+      "sector": "Branche",
+      "sf": "Salesforce",
+      "integ": "Integration"
+    },
+    "problem": "Problem",
+    "approach": "Vorgehen",
+    "arch": "Architektur",
+    "result": "Ergebnis",
+    "ctaA": "Der nächste Prozess: ",
+    "ctaEm": "Ihrer",
+    "ctaB": "?",
+    "ctaLead": "Beschreiben Sie den Prozess, den Sie lösen wollen. Wir melden uns mit einem klaren nächsten Schritt.",
+    "ctaBtn": "Erzählen Sie von Ihrem Projekt",
+    "back": "Alle Arbeiten"
+  },
+  "cases": {
+    "danisan-yolculugu": {
+      "sector": "Beratungsleistungen",
+      "title": "Die Kundenreise in steuerbare, skalierbare Prozesse zerlegt",
+      "summary": "Wir haben die Arbeit einer Beratungsfirma mit ihren Kunden in Schritte zerlegt. Webformulare werden zu Leads, Agentforce erkennt Dokumente aus Outlook, Flow führt den Prozess weiter und der Berater wird zum richtigen Zeitpunkt informiert.",
+      "clouds": [
+        "Sales Cloud",
+        "Service Cloud",
+        "Flow",
+        "Agentforce",
+        "Outlook-Integration",
+        "Web-to-Lead"
+      ],
+      "hero": [
+        "Aus Beratung wurde ein ",
+        "Ablauf",
+        "."
+      ],
+      "salesforce": "Sales Cloud, Service Cloud, Flow, Agentforce",
+      "integration": "Outlook, Webformular (Web-to-Lead)",
+      "approach": "Wir haben die Kundenreise in klare Schritte mit erwarteten Dokumenten zerlegt. Formulare landen als Leads in der Sales Cloud. Dokumente aus Outlook werden nach Salesforce übernommen; Agentforce erkennt Art und Inhalt. Flow führt den passenden Schritt weiter und informiert mit Agentforce den Berater. Anfragen werden in der Service Cloud verfolgt.",
+      "metrics": [
+        [
+          "Schritte im Ablauf",
+          "6"
+        ],
+        [
+          "Eingangskanäle",
+          "2"
+        ],
+        [
+          "Salesforce-Komponenten",
+          "4"
+        ]
+      ],
+      "note": "Der Prozess ist jetzt steuerbar und skalierbar: Ein neuer Kunde bedeutet keine neue Handarbeit.",
+      "highlight": [
+        "6",
+        "Schritte in einem Ablauf"
+      ],
+      "lead": "Wir haben die Arbeit einer Beratungsfirma in Schritte zerlegt. Mit jedem Dokument läuft der Prozess weiter; der Berater greift nur ein, wenn es nötig ist.",
+      "problem": "Jede Kundenreise lief mit anderen Dokumenten in anderer Reihenfolge. Die Nachverfolgung lag in den Postfächern der Berater und wurde unübersichtlich.",
+      "archLabel": "Ablauf: Ein Webformular erzeugt einen Lead; Agentforce erkennt das Dokument aus Outlook, Flow führt den Schritt weiter und der Berater wird informiert."
+    },
+    "sikayet-yonetimi": {
+      "sector": "Immobilien · Kurzzeitmiete",
+      "title": "Fallmanagement, das Beschwerden mit Agentforce löst",
+      "summary": "Kundenbeschwerden werden zu Fällen in der Service Cloud. Agentforce versteht die Beschwerde und führt sie zur Lösung; jeder Schritt wird am Fall verfolgt.",
+      "clouds": [
+        "Agentforce",
+        "Service Cloud",
+        "Fallmanagement"
+      ],
+      "hero": [
+        "Beschwerden konsequent zur ",
+        "Lösung",
+        " geführt."
+      ],
+      "salesforce": "Service Cloud, Agentforce",
+      "integration": "—",
+      "approach": "Kundenbeschwerden werden zu Fällen in der Service Cloud. Agentforce versteht die Beschwerde und führt sie zur Lösung; jeder Schritt wird am Fall verfolgt.",
+      "metrics": [
+        [
+          "Am Fall verfolgte Schritte",
+          "100 %"
+        ],
+        [
+          "Schritte bis zur Lösung",
+          "4"
+        ],
+        [
+          "Salesforce-Komponenten",
+          "2"
+        ]
+      ],
+      "note": "",
+      "highlight": [
+        "100 %",
+        "der Schritte am Fall verfolgt"
+      ]
+    },
+    "tedarikci-performansi": {
+      "sector": "Industrie und Handel · Vereinigtes Königreich",
+      "title": "Vertriebs- und Leistungssteuerung für Lieferanten",
+      "summary": "Verkäufe und Leistung der vielen Lieferanten eines Herstellers von Erdgasrohren an einem Ort. Die Kontobewertung ist über Lead Scoring und Flow an Regeln gebunden.",
+      "clouds": [
+        "Sales Cloud",
+        "Flow",
+        "Lead Scoring"
+      ],
+      "hero": [
+        "Lieferantenleistung ",
+        "an einem Ort",
+        "."
+      ],
+      "salesforce": "Sales Cloud, Flow",
+      "integration": "—",
+      "approach": "Verkäufe und Leistung der vielen Lieferanten liegen an einem Ort. Die Kontobewertung ist über Lead Scoring und Flow an Regeln gebunden.",
+      "metrics": [
+        [
+          "Schritte im Ablauf",
+          "5"
+        ],
+        [
+          "Vertriebs- und Leistungssicht",
+          "Eine"
+        ],
+        [
+          "Salesforce-Komponenten",
+          "2"
+        ]
+      ],
+      "note": "",
+      "highlight": [
+        "5",
+        "Schritte vom Lieferanten zur Bewertung"
+      ]
+    },
+    "buyuk-dosya-paylasimi": {
+      "sector": "Lagerberatung und Automatisierung",
+      "title": "Große Dateien mit Lieferanten teilen",
+      "summary": "Für sehr große Dateien zwischen Kunden und Lieferanten haben wir eine LWC-Komponente mit Box-Anbindung entwickelt. Sie läuft auf einer Experience-Cloud-Site; eine eigene Anwendung teilt Dateien nach Datensatz und Berechtigung.",
+      "clouds": [
+        "Experience Cloud",
+        "LWC",
+        "Box-Integration",
+        "Eigene Anwendung"
+      ],
+      "hero": [
+        "Große Dateien ",
+        "sicher",
+        " geteilt."
+      ],
+      "salesforce": "Experience Cloud, LWC",
+      "integration": "Box",
+      "approach": "Wir haben eine LWC-Komponente mit Box-Anbindung auf einer Experience-Cloud-Site entwickelt; Dateien werden nach Datensatz und Berechtigung geteilt.",
+      "metrics": [
+        [
+          "Schritte im Ablauf",
+          "5"
+        ],
+        [
+          "Verbundene Technologien",
+          "3"
+        ],
+        [
+          "Zugriff",
+          "Nach Rechten"
+        ]
+      ],
+      "note": "",
+      "highlight": [
+        "3",
+        "Technologien in einem Freigabeablauf"
+      ]
+    },
+    "siparis-ajani": {
+      "sector": "B2B-Distribution",
+      "title": "Ein Bestellagent, der Bestand und Preis kennt",
+      "summary": "Ein Agentforce-Agent, der Händlerbestellungen über Slack und Web annimmt. Der Kundenkontext kommt aus Data 360, der Bestand über einen MCP-Server aus dem ERP; Rabattregeln sind mit Agent Script fest verdrahtet.",
+      "clouds": [
+        "Agentforce",
+        "Data 360",
+        "MCP",
+        "Agent Script",
+        "Slack"
+      ],
+      "hero": [
+        "Ein Agent, der Bestand und Preis ",
+        "kennt",
+        "."
+      ],
+      "salesforce": "Agentforce, Data 360",
+      "integration": "ERP (MCP), Slack",
+      "approach": "Ein Agentforce-Agent nimmt Bestellungen über Slack und Web an. Der Kundenkontext kommt aus Data 360, der Bestand über einen MCP-Server aus dem ERP; Rabattregeln sind mit Agent Script fest verdrahtet.",
+      "metrics": [
+        [
+          "Schritte im Ablauf",
+          "5"
+        ],
+        [
+          "Bestellkanäle",
+          "2"
+        ],
+        [
+          "Rabattregeln",
+          "Fest"
+        ]
+      ],
+      "note": "Dies ist ein Beispielszenario; es zeigt unsere Arbeitsweise, kein echtes Projekt.",
+      "highlight": [
+        "5",
+        "Schritte vom Händler zur Bestellung"
+      ]
+    }
+  }
+}
+
+// Short labels inside the flow strips and the architecture drawing, keyed by the English label.
+const LABELS = {
+  fr: { 'Web form': 'Formulaire', 'Outlook document': 'Document Outlook', Recognition: 'Reconnaissance', 'Step advances': 'Étape suivante', Advisor: 'Conseiller', Complaint: 'Réclamation', Case: 'Dossier', Resolution: 'Résolution', Supplier: 'Fournisseur', Sales: 'Ventes', Rating: 'Notation', Access: 'Accès', Dealer: 'Revendeur', Order: 'Commande', 'Client request': 'Demande client', 'Lead is created': 'Lead créé', 'Recognises the document': 'Reconnaît le document', 'Process step advances': 'Le processus avance', 'Advisor is notified': 'Conseiller prévenu', 'Request is tracked': 'Demande suivie', Document: 'Type de', 'type?': 'document ?' },
+  de: { 'Web form': 'Webformular', 'Outlook document': 'Outlook-Dokument', Recognition: 'Erkennung', 'Step advances': 'Nächster Schritt', Advisor: 'Berater', Complaint: 'Beschwerde', Case: 'Fall', Resolution: 'Lösung', Supplier: 'Lieferant', Sales: 'Verkäufe', Score: 'Score', Rating: 'Bewertung', Access: 'Zugriff', Dealer: 'Händler', Order: 'Bestellung', 'Client request': 'Kundenanfrage', 'Lead is created': 'Lead entsteht', 'Recognises the document': 'Erkennt das Dokument', 'Process step advances': 'Prozess läuft weiter', 'Advisor is notified': 'Berater informiert', 'Request is tracked': 'Anfrage verfolgt', Document: 'Dokument-', 'type?': 'art?' },
+}
+
+const dictionaries = { tr, en, fr, de }
 
 export function getSfProjects(locale) {
   const idx = locale === 'tr' ? 0 : 1
+  const say = (text) => LABELS[locale]?.[text] ?? text
+  const lang = dictionaries[locale] ? locale : 'en'
   const dict = dictionaries[locale] || en
   const items = base.map((b) => {
     const c = dict.cases[b.slug]
     return {
       ...b,
       ...c,
-      tags: b.tags.map((t) => TAGS[t][idx]),
-      steps: b.steps.map((s) => ({ ...s, label: s.label[idx] })),
+      tags: b.tags.map((t) => TAGS[t][lang]),
+      steps: b.steps.map((s) => ({ ...s, label: say(s.label[idx]) })),
       arch: b.arch && {
         ...b.arch,
-        pills: b.arch.pills.map((p) => ({ ...p, label: idx ? p.labelEn : p.label })),
-        boxes: b.arch.boxes.map((x) => ({ ...x, title: idx ? x.titleEn : x.title })),
-        diamond: { ...b.arch.diamond, l1: idx ? b.arch.diamond.l1En : b.arch.diamond.l1, l2: idx ? b.arch.diamond.l2En : b.arch.diamond.l2 },
+        pills: b.arch.pills.map((p) => ({ ...p, label: idx ? say(p.labelEn) : p.label })),
+        boxes: b.arch.boxes.map((x) => ({ ...x, title: idx ? say(x.titleEn) : x.title })),
+        diamond: { ...b.arch.diamond, l1: idx ? say(b.arch.diamond.l1En) : b.arch.diamond.l1, l2: idx ? say(b.arch.diamond.l2En) : b.arch.diamond.l2 },
       },
     }
   })
   const sections = SECTIONS.map((x) => {
-    const [label, title, lead] = x[idx ? 'en' : 'tr']
+    const [label, title, lead] = x[lang]
     return { id: x.id, label, title, lead, items: items.filter((i) => i.section === x.id) }
   })
 

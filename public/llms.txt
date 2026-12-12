@@ -1,0 +1,25 @@
+# PeakNova
+
+> PeakNova designs and builds AI agents, process automations, custom software and Salesforce solutions that fit how a company actually operates. Website languages: English, Turkish, French, German. Contact: info@peaknovas.com
+
+## What PeakNova does
+- AI agents: agents that answer, triage and hand over to a person when needed.
+- AI solutions: search, data extraction and summarisation over company documents.
+- Automation: flows with logging, retries and an owner.
+- Custom software and SaaS: production-ready platforms, from data model to interface.
+- Salesforce and CRM: implementation and clean-up (Sales Cloud, Service Cloud, Flow, Agentforce, Data 360).
+- Integration and data: connecting systems so they work as one.
+
+## Pages
+- [Home](https://www.peaknovas.com/en)
+- [AI agents](https://www.peaknovas.com/en/solutions/ai-agents)
+- [AI solutions](https://www.peaknovas.com/en/solutions/ai-solutions)
+- [Automation](https://www.peaknovas.com/en/solutions/automation)
+- [Custom software and SaaS](https://www.peaknovas.com/en/solutions/custom-software)
+- [Integration and data](https://www.peaknovas.com/en/solutions/integrations)
+- [Salesforce and CRM](https://www.peaknovas.com/en/solutions/salesforce-crm)
+- [Work and case studies](https://www.peaknovas.com/en/projects)
+- [About](https://www.peaknovas.com/en/about)
+- [Blog](https://www.peaknovas.com/en/blogs)
+- [Contact](https://www.peaknovas.com/en/contact)
+- [Türkçe ana sayfa](https://www.peaknovas.com/tr)

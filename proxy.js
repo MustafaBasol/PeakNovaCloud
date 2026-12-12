@@ -48,6 +48,5 @@ export const config = {
 
     // Common bot probes that previously reached app/[locale].
     '/xmlrpc.php',
-    '/sitemap.xml',
   ],
 };

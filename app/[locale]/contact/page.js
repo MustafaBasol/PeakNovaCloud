@@ -3,17 +3,18 @@ import Footer from '@/components/footer/Footer'
 import ContactForm from '@/components/sf-pages/ContactForm'
 import '@/components/sf-projects/sf-projects.css'
 import { getPage } from '@/libs/serverData'
+import { staticSeo } from '@/libs/seo'
 
 const COPY = {
   tr: { root: 'İletişim', title: ['Projenizi ', 'anlatın', '.'], message: 'Neyi çözmek istiyorsunuz?', send: 'Gönder', sending: 'Gönderiliyor…', sent: 'Mesajınız ulaştı. Size dönüş yapacağız.', failed: 'Mesaj gönderilemedi. Bize doğrudan yazın:', subject: 'Proje görüşmesi', direct: 'E-postayla yazmak isterseniz' },
   en: { root: 'Contact', title: ['Tell us about your ', 'project', '.'], message: 'What do you want to solve?', send: 'Send', sending: 'Sending…', sent: 'Your message has arrived. We will get back to you.', failed: 'The message could not be sent. Write to us directly:', subject: 'Project enquiry', direct: 'Prefer email?' },
+  fr: { root: 'Contact', title: ['Parlez-nous de votre ', 'projet', '.'], message: 'Que voulez-vous résoudre ?', send: 'Envoyer', sending: 'Envoi…', sent: 'Votre message est arrivé. Nous vous répondrons.', failed: 'Le message n’a pas pu être envoyé. Écrivez-nous directement :', subject: 'Demande de projet', direct: 'Plutôt par e-mail ?' },
+  de: { root: 'Kontakt', title: ['Erzählen Sie von Ihrem ', 'Projekt', '.'], message: 'Was möchten Sie lösen?', send: 'Senden', sending: 'Wird gesendet…', sent: 'Ihre Nachricht ist angekommen. Wir melden uns.', failed: 'Die Nachricht konnte nicht gesendet werden. Schreiben Sie uns direkt:', subject: 'Projektanfrage', direct: 'Lieber per E-Mail?' },
 }
 
 export async function generateMetadata() {
   const locale = await getLocale()
-  return locale === 'tr'
-    ? { title: 'Proje başlatın | PeakNova', description: 'Bugün nasıl işlediğini anlatın. Size net bir sonraki adımla dönelim.' }
-    : { title: 'Start a project | PeakNova', description: 'Tell us how it works today. We will come back with a clear next step.' }
+  return staticSeo(locale, 'contact', '/contact')
 }
 
 export default async function ContactPage() {

@@ -15,6 +15,8 @@ import { notFound } from 'next/navigation';
 import { routing } from '../../i18n/routing';
 import Analytics from '../../components/analytics/Analytics';
 import { gaId } from '../../libs/analytics';
+import JsonLd from '../../components/seo/JsonLd';
+import { organizationLd } from '../../libs/seo';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -39,7 +41,9 @@ export default async function RootLayout({ children, params }) {
   const section = pathname.split('/').filter(Boolean)[1] || '';
   const hasLegacyHeader = ['admin', 'dashboard'].includes(section);
   const hasSiteHeader = ['about', 'blogs', 'contact', 'policy', 'projects'].includes(section)
-    || /^\/(en|fr|de|tr)\/solutions\/salesforce-crm\/?$/.test(pathname);
+    || /^\/(en|fr|de|tr)\/solutions\/(salesforce-crm|ai-agents|ai-solutions|automation|custom-software|integrations)\/?$/.test(pathname);
+  // The language switcher keeps the visitor on the same solution page.
+  const localeSection = section === 'solutions' ? pathname.split('/').filter(Boolean).slice(1).join('/') : section;
 
   return (
     <html lang={locale} className={montserrat.variable} suppressHydrationWarning>
@@ -54,9 +58,10 @@ export default async function RootLayout({ children, params }) {
         />
       </head>
       <body className={`font-site md:!overflow-y-scroll overflow-x-hidden smooth-scrool bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors`}>
+        <JsonLd data={organizationLd(locale)} />
         <NextIntlClientProvider messages={messages}>
           {!isHome && hasLegacyHeader ? <Header locale={locale} /> : null}
-          {hasSiteHeader ? <InnerHeader locale={locale} section={section} /> : null}
+          {hasSiteHeader ? <InnerHeader locale={locale} section={localeSection} /> : null}
           {children}
           {analyticsId ? <Analytics id={analyticsId} locale={locale} /> : null}
         </NextIntlClientProvider>
