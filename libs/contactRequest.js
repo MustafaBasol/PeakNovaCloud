@@ -126,14 +126,14 @@ export async function processContact({ raw, headers, now = Date.now(), send, env
   const turnstile = await verifyTurnstile(valid.value.turnstileToken, ip, env, fetchImpl)
   if (!turnstile.ok) return fail(400)
 
-  if (!env.MAIL_USER || !env.MAIL_PASS || !env.EMAIL) {
+  if (!env.MAIL_USER || !env.MAIL_PASS) {
     return fail(500, { log: { event: 'mail_not_configured' } })
   }
 
   try {
     await send({
       from: env.MAIL_USER,
-      to: env.EMAIL,
+      to: env.EMAIL || 'info@peaknovas.com',
       replyTo: valid.value.email,
       subject: 'Potansiyel Müşteri',
       html: renderContactHtml(valid.value),

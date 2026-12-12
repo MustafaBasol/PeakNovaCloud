@@ -7,10 +7,10 @@ export const homeEn: HomeContent = {
   navLabel: "Main menu",
   localeLabel: "Language",
   nav: [
-    { label: "Solutions", href: "/tr/solutions/" },
+    { label: "Solutions", href: "/tr/solutions/salesforce-crm/" },
     { label: "Products", href: "/tr/products/" },
-    { label: "Work", href: "/tr/work/" },
-    { label: "Blog", href: "/tr/blog/" },
+    { label: "Work", href: "/tr/projects/" },
+    { label: "Blog", href: "/tr/blogs/" },
     { label: "About", href: "/tr/about/" },
   ],
   menuLabel: "Menu",

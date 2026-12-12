@@ -33,6 +33,7 @@ const archDoc = {
 const base = [
   {
     slug: 'danisan-yolculugu',
+    areas: ['salesforce', 'ai-agents', 'ai-solutions', 'automation', 'integrations'],
     filters: ['agentforce', 'sales', 'service', 'flow', 'integration'],
     kind: 'client',
     featured: true,
@@ -48,6 +49,7 @@ const base = [
   },
   {
     slug: 'sikayet-yonetimi',
+    areas: ['salesforce', 'ai-agents'],
     filters: ['agentforce', 'service'],
     kind: 'client',
     steps: [
@@ -59,6 +61,7 @@ const base = [
   },
   {
     slug: 'tedarikci-performansi',
+    areas: ['salesforce', 'automation'],
     filters: ['sales', 'flow'],
     kind: 'client',
     steps: [
@@ -71,6 +74,7 @@ const base = [
   },
   {
     slug: 'buyuk-dosya-paylasimi',
+    areas: ['salesforce', 'custom-software', 'integrations'],
     filters: ['experience', 'integration'],
     kind: 'client',
     steps: [
@@ -83,6 +87,7 @@ const base = [
   },
   {
     slug: 'siparis-ajani',
+    areas: ['salesforce', 'ai-agents', 'integrations'],
     filters: ['agentforce', 'data', 'integration'],
     kind: 'sample',
     steps: [
@@ -93,6 +98,17 @@ const base = [
       step('check', BLUE, ['Sipariş', 'Order']),
     ],
   },
+]
+
+// Work page sections, in the same order as the "Çözümler" menu. `salesforce` keeps the design's own headline.
+const AREAS = [
+  { id: 'all', tr: ['Tümü', 'Neler ', 'kurduk', '?'], en: ['All', 'What have we ', 'built', '?'] },
+  { id: 'salesforce', tr: ['Salesforce ve CRM'], en: ['Salesforce and CRM'] },
+  { id: 'ai-agents', tr: ['AI ajanları', 'Ajanlarla ', 'ne', ' kurduk?'], en: ['AI agents', 'What have we built with ', 'agents', '?'] },
+  { id: 'ai-solutions', tr: ['AI çözümleri', 'Yapay zekayla ', 'ne', ' kurduk?'], en: ['AI solutions', 'What have we built with ', 'AI', '?'] },
+  { id: 'automation', tr: ['Otomasyon', 'Neyi ', 'otomatikleştirdik', '?'], en: ['Automation', 'What have we ', 'automated', '?'] },
+  { id: 'custom-software', tr: ['Özel yazılım ve SaaS', 'Hangi ', 'yazılımı', ' kurduk?'], en: ['Custom software and SaaS', 'What ', 'software', ' have we built?'] },
+  { id: 'integrations', tr: ['Entegrasyon ve veri', 'Neyi ', 'birbirine', ' bağladık?'], en: ['Integration and data', 'What have we ', 'connected', '?'] },
 ]
 
 const tr = {
@@ -263,7 +279,7 @@ const en = {
 
 const dictionaries = { tr, en, fr: en }
 
-export function getSfProjects(locale) {
+export function getSfProjects(locale, areaId = 'all') {
   const idx = locale === 'tr' ? 0 : 1
   const dict = dictionaries[locale] || en
   const items = base.map((b) => {
@@ -284,5 +300,27 @@ export function getSfProjects(locale) {
   const filters = [{ id: 'all', label: dict.ui.all, count: items.length }].concat(
     ids.map((id) => ({ id, label: dict.filters[id], count: items.filter((i) => i.filters.includes(id)).length }))
   )
-  return { ui: dict.ui, items, filters }
+  const lang = locale === 'tr' ? 'tr' : 'en'
+  const current = AREAS.find((a) => a.id === areaId) || AREAS[0]
+  const areas = AREAS.map((a) => ({
+    id: a.id,
+    label: a[lang][0],
+    count: a.id === 'all' ? items.length : items.filter((i) => i.areas.includes(a.id)).length,
+  }))
+  let ui = dict.ui
+  if (current.id !== 'salesforce') {
+    const [label, titleA, titleEm, titleB] = current[lang]
+    const root = lang === 'tr' ? 'Çalışmalarımız' : 'Our work'
+    ui = {
+      ...ui,
+      crumbCurrent: current.id === 'all' ? '' : label,
+      kicker: current.id === 'all' ? root : label,
+      titleA, titleEm, titleB,
+      ctaLead: lang === 'tr'
+        ? 'Çözmek istediğiniz süreci anlatın. Size net bir sonraki adımla dönelim.'
+        : 'Tell us which process you want to solve. We will come back with a clear next step.',
+    }
+  }
+
+  return { ui, items, filters, areas, area: current.id }
 }

@@ -1,22 +1,18 @@
 import React from 'react'
-import FooterServices from './FooterServices'
 import Image from 'next/image'
 import FooterUsefulLinks from './FooterUsefulLinks'
 import FooterContact from './FooterContact'
 import Link from 'next/link'
-import { getLogos } from '@/libs/serverData'
 import { getTranslations, getLocale } from 'next-intl/server'
   
 export default async function Footer({ color }) {
 
     const locale = await getLocale()
-    const { data } = await getLogos(locale)
     const t = await getTranslations("Footer")
     
   return (
     <div className='h-max' style={{ backgroundColor:color }}>
         <div className='flex flex-col sm:flex-row items-center sm:items-start gap-4 justify-evenly p-8'>
-            <FooterServices data={data} locale={locale} />
             <FooterUsefulLinks locale={locale} />
             <FooterContact />            
         </div>

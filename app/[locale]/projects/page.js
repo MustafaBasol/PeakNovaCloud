@@ -1,4 +1,5 @@
 import React from 'react'
+import Link from 'next/link'
 import { getLocale } from 'next-intl/server'
 import Footer from '@/components/footer/Footer'
 import SfProjectsList from '@/components/sf-projects/SfProjectsList'
@@ -11,15 +12,16 @@ export async function generateMetadata({ params }) {
   return getPageMetadata(locale, 'home')
 }
 
-export default async function ProjectPage() {
+export default async function ProjectPage({ searchParams }) {
   const locale = await getLocale()
-  const { ui, items, filters } = getSfProjects(locale)
+  const { area: wanted } = await searchParams
+  const { ui, items, filters, areas, area } = getSfProjects(locale, wanted)
 
   return (
     <div>
       <div className={`pj ${sfFontClass}`}>
         <section className="top" aria-labelledby="pj-title">
-          <nav className="crumb" aria-label="Breadcrumb"><a href={`/${locale}/projects`}>{ui.crumbRoot}</a><span aria-hidden="true">/</span><span>{ui.crumbCurrent}</span></nav>
+          <nav className="crumb" aria-label="Breadcrumb"><a href={`/${locale}/projects`}>{ui.crumbRoot}</a>{ui.crumbCurrent ? <><span aria-hidden="true">/</span><span>{ui.crumbCurrent}</span></> : null}</nav>
           <div className="thead">
             <p className="kick"><b />{ui.kicker}</p>
             <h1 id="pj-title">{ui.titleA}<em>{ui.titleEm}</em>{ui.titleB}</h1>
@@ -31,7 +33,14 @@ export default async function ProjectPage() {
               <span>{ui.kindsNote}</span>
             </div>
           </div>
-          <SfProjectsList ui={ui} items={items} filters={filters} locale={locale} />
+          <nav className="areas" aria-label={ui.filterLabel}>
+            {areas.map((a) => (
+              <Link key={a.id} href={a.id === 'all' ? `/${locale}/projects` : `/${locale}/projects?area=${a.id}`} scroll={false} aria-current={a.id === area ? 'page' : undefined}>
+                {a.label}<sup>{a.count}</sup>
+              </Link>
+            ))}
+          </nav>
+          <SfProjectsList key={area} ui={ui} items={items} filters={filters} area={area} locale={locale} />
         </section>
         <Cta ui={ui} locale={locale} />
       </div>
