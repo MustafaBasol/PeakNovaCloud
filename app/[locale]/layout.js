@@ -60,7 +60,7 @@ export default async function RootLayout({ children, params }) {
       <body className={`font-site md:!overflow-y-scroll overflow-x-hidden smooth-scrool bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors`}>
         <JsonLd data={organizationLd(locale)} />
         <NextIntlClientProvider messages={messages}>
-          {!isHome && hasLegacyHeader ? <Header locale={locale} /> : null}
+          {!isHome && hasLegacyHeader ? <div className="pn-legacy-header"><Header locale={locale} /></div> : null}
           {hasSiteHeader ? <InnerHeader locale={locale} section={localeSection} /> : null}
           {children}
           {analyticsId ? <Analytics id={analyticsId} locale={locale} /> : null}
