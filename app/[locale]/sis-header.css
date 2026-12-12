@@ -264,4 +264,6 @@ html[data-motion="paused"] .pn-hdr *, html[data-motion="paused"] .pn-hdr *::befo
 }
 
 /* A 404 inside a known section draws its own header: hide the layout one so there are never two. */
-body:has(.pn-nf) .pn-inner-header { display: none; }
+/* The 404 page draws its own header; hide any header the layout added. */
+body:has(.pn-nf) .pn-inner-header,
+body:has(.pn-nf) .pn-legacy-header { display: none; }
