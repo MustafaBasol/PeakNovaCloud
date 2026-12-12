@@ -1,0 +1,6 @@
+.pn-cc{position:fixed;z-index:90;left:16px;bottom:16px;width:min(420px,calc(100vw - 32px));box-sizing:border-box;display:flex;flex-direction:column;gap:14px;padding:20px;background:#FFFFFF;color:#0B2347;border:1px solid #CCDCEF;border-radius:20px;box-shadow:0 24px 60px -30px rgba(11,35,71,0.55);font-size:14.5px;line-height:1.5}
+.pn-cc p{margin:0}
+.pn-cc a{color:#1558A5;text-decoration:underline}
+.pn-cc > div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pn-cc button{font:inherit;font-weight:600;cursor:pointer;padding:10px 14px;border-radius:999px;border:1px solid #1558A5;background:#FFFFFF;color:#1558A5}
+.pn-cc button:hover{background:#EAF0F7}

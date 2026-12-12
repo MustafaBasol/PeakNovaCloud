@@ -39,7 +39,7 @@ export function SvgIcon({ name, x, y, size, strokeWidth }) {
 
 export function Strip({ steps }) {
   return (
-    <div className="strip" aria-hidden="true">
+    <div className={`strip n${steps.length}`} aria-hidden="true">
       <i className="tk" />
       {steps.map((s, i) => (
         <React.Fragment key={i}>

@@ -3,12 +3,13 @@ import Image from 'next/image'
 import FooterUsefulLinks from './FooterUsefulLinks'
 import FooterContact from './FooterContact'
 import Link from 'next/link'
-import { getTranslations, getLocale } from 'next-intl/server'
+import CookieSettingsButton from '@/components/analytics/CookieSettingsButton'
+import { gaId } from '@/libs/analytics'
+import { getLocale } from 'next-intl/server'
   
 export default async function Footer({ color }) {
 
     const locale = await getLocale()
-    const t = await getTranslations("Footer")
     
   return (
     <div className='h-max' style={{ backgroundColor:color }}>
@@ -25,10 +26,8 @@ export default async function Footer({ color }) {
                     alt='logo'
                     src={'/logo.png'}
                 />
-            </div>            
-            <div>
-                <h6 className='text-sm text-center'>{t('term')}</h6>
             </div>
+            {gaId() ? <CookieSettingsButton locale={locale} className='text-xs underline cursor-pointer' /> : null}
             <div>
                 <Link className='text-xs text-center' href="https://storyset.com/online">illustrations by Storyset</Link>
             </div>

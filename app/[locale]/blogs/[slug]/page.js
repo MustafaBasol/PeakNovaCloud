@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { getLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import Footer from '@/components/footer/Footer'
-import CookieAccepter from '@/components/CookieAccepter'
 import SingleBlogContent from '@/components/singleBlog-page/SingleBlogContent'
 import BlogCards from '@/components/sf-blog/BlogCards'
 import { Cta } from '@/components/sf-projects/SfShared'
@@ -73,7 +72,6 @@ export default async function BlogPage({ params }) {
         ) : null}
         <Cta ui={ctaUi} locale={locale} />
       </div>
-      <CookieAccepter locale={locale} />
       <Footer color="var(--white)" />
     </div>
   )

@@ -13,6 +13,8 @@ import { headers } from 'next/headers';
 import { Montserrat } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { routing } from '../../i18n/routing';
+import Analytics from '../../components/analytics/Analytics';
+import { gaId } from '../../libs/analytics';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -29,6 +31,7 @@ export default async function RootLayout({ children, params }) {
   }
 
   const messages = await getMessages();
+  const analyticsId = gaId();
   const pathname = (await headers()).get('x-pn-path') || '';
   const isHome = /^\/(en|fr|de|tr)\/?$/.test(pathname);
   // Unknown URLs render the 404 page, which draws its own header; only known
@@ -55,6 +58,7 @@ export default async function RootLayout({ children, params }) {
           {!isHome && hasLegacyHeader ? <Header locale={locale} /> : null}
           {hasSiteHeader ? <InnerHeader locale={locale} section={section} /> : null}
           {children}
+          {analyticsId ? <Analytics id={analyticsId} locale={locale} /> : null}
         </NextIntlClientProvider>
       </body>
     </html>
