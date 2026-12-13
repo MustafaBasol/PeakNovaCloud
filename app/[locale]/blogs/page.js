@@ -35,7 +35,7 @@ export default async function Blog() {
         </section>
         <Cta ui={ctaUi} locale={locale} />
       </div>
-      <Footer color="var(--white)" />
+      <Footer />
     </div>
   )
 }

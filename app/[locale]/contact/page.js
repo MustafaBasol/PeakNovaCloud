@@ -38,7 +38,7 @@ export default async function ContactPage() {
           </div>
         </section>
       </div>
-      <Footer color="var(--white)" />
+      <Footer />
     </main>
   )
 }

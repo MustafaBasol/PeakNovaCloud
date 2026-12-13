@@ -50,7 +50,7 @@ export default async function AboutPage() {
         </section>
         <Cta ui={ui} locale={locale} />
       </div>
-      <Footer color="var(--white)" />
+      <Footer />
     </main>
   )
 }
