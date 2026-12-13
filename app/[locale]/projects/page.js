@@ -54,7 +54,7 @@ export default async function ProjectPage() {
         ))}
         <Cta ui={ui} locale={locale} />
       </div>
-      <Footer color="var(--white)" />
+      <Footer />
     </div>
   )
 }

@@ -21,7 +21,7 @@ export default async function SalesforceCrmPage({ params }) {
         provider: { '@id': `${SITE_URL}/#organization` },
       }} />
       <SalesforceSolution locale={locale} />
-      <Footer color="var(--white)" />
+      <Footer />
     </div>
   )
 }

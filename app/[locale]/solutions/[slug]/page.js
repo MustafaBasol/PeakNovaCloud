@@ -62,7 +62,7 @@ export default async function SolutionPage({ params }) {
         </section>
         <Cta ui={workUi} locale={locale} />
       </div>
-      <Footer color="var(--white)" />
+      <Footer />
     </main>
   )
 }

@@ -1,37 +1,38 @@
 import React from 'react'
-import Image from 'next/image'
-import FooterUsefulLinks from './FooterUsefulLinks'
-import FooterContact from './FooterContact'
 import Link from 'next/link'
-import CookieSettingsButton from '@/components/analytics/CookieSettingsButton'
-import { gaId } from '@/libs/analytics'
 import { getLocale } from 'next-intl/server'
-  
-export default async function Footer({ color }) {
+import CookieSettingsButton from '@/components/analytics/CookieSettingsButton'
+import { headerFor, localizeHeader } from '@/components/sis-home/content/header'
+import { instrumentSans, newsreader } from '@/components/sis-home/components/fonts'
+import { gaId } from '@/libs/analytics'
+import FooterWindow from './FooterWindow'
+import { FOOTER } from './footerContent'
+import './footer.css'
 
-    const locale = await getLocale()
-    
+const LANGS = ['tr', 'en', 'fr', 'de']
+
+export default async function Footer() {
+  const locale = await getLocale()
+  const t = FOOTER[locale] || FOOTER.en
+  const solutions = localizeHeader(headerFor(locale), locale).solutions.items
+    .map((s) => ({ id: s.href.split('/').filter(Boolean).pop(), title: s.title, href: s.href.replace(/\/$/, ''), solution: true }))
+    .filter((s) => t.items[s.id])
+  const pages = [['projects', t.work], ['about', t.about], ['blogs', t.blogs], ['contact', t.contact]]
+    .map(([id, title]) => ({ id, title, href: `/${locale}/${id}` }))
+
   return (
-    <div className='h-max' style={{ backgroundColor:color }}>
-        <div className='flex flex-col sm:flex-row items-center sm:items-start gap-4 justify-evenly p-8'>
-            <FooterUsefulLinks locale={locale} />
-            <FooterContact />            
-        </div>
-        <hr className='w-5/6 border-gray-300 dark:border-gray-700' />
-        <div className='flex flex-col md:flex-row justify-between items-center p-4 gap-2'>
-            <div>
-                <Image 
-                    width={70}
-                    height={70}
-                    alt='logo'
-                    src={'/logo.png'}
-                />
-            </div>
-            {gaId() ? <CookieSettingsButton locale={locale} className='text-xs underline cursor-pointer' /> : null}
-            <div>
-                <Link className='text-xs text-center' href="https://storyset.com/online">illustrations by Storyset</Link>
-            </div>
-        </div>
-    </div>
+    <footer className={`pnf ${instrumentSans.className}`}>
+      <div className="pnf-wm" aria-hidden="true">PeakNova</div>
+      <FooterWindow entries={[...solutions, ...pages]} t={t} serif={newsreader.className} />
+      <div className="pnf-legal">
+        <span>© {new Date().getFullYear()} PeakNova</span>
+        <Link href={`/${locale}/policy`}>{t.policy}</Link>
+        {gaId() ? <CookieSettingsButton locale={locale} className="pnf-link" /> : null}
+        <nav className="pnf-lang" aria-label={t.lang}>
+          {LANGS.map((l) => <a key={l} href={`/${l}`} hrefLang={l} aria-current={l === locale ? 'true' : undefined}>{l.toUpperCase()}</a>)}
+        </nav>
+        <a href="#">{t.top} <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
   )
 }

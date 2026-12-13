@@ -39,7 +39,7 @@ export default async function SingleProjectPage({ params }) {
         <SfCaseDetail ui={ui} item={item} locale={locale} />
         <Cta ui={ui} locale={locale} />
       </div>
-      <Footer color="var(--white)" />
+      <Footer />
     </div>
   )
 }

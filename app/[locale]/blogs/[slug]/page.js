@@ -87,7 +87,7 @@ export default async function BlogPage({ params }) {
         ) : null}
         <Cta ui={ctaUi} locale={locale} />
       </div>
-      <Footer color="var(--white)" />
+      <Footer />
     </div>
   )
 }
