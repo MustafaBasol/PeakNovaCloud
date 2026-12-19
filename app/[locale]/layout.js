@@ -41,7 +41,7 @@ export default async function RootLayout({ children, params }) {
   const section = pathname.split('/').filter(Boolean)[1] || '';
   const hasLegacyHeader = ['admin', 'dashboard'].includes(section);
   const hasSiteHeader = ['about', 'blogs', 'contact', 'policy', 'projects'].includes(section)
-    || /^\/(en|fr|de|tr)\/solutions\/(salesforce-crm|ai-agents|ai-solutions|automation|custom-software|integrations)\/?$/.test(pathname);
+    || /^\/(en|fr|de|tr)\/solutions\/(salesforce-crm|ai-agents|ai-solutions|automation|custom-software|integrations|websites)\/?$/.test(pathname);
   // The language switcher keeps the visitor on the same solution page.
   const localeSection = section === 'solutions' ? pathname.split('/').filter(Boolean).slice(1).join('/') : section;
 

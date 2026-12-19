@@ -1,5 +1,5 @@
 // Text of the five solution pages (the Salesforce page has its own design).
-export const SOLUTION_SLUGS = ['ai-agents', 'ai-solutions', 'automation', 'custom-software', 'integrations']
+export const SOLUTION_SLUGS = ['ai-agents', 'ai-solutions', 'automation', 'custom-software', 'integrations', 'websites']
 
 const RELATED = {
   'ai-agents': ['sikayet-yonetimi', 'siparis-ajani'],
@@ -7,6 +7,8 @@ const RELATED = {
   automation: ['tedarikci-performansi', 'danisan-yolculugu'],
   'custom-software': ['buyuk-dosya-paylasimi'],
   integrations: ['buyuk-dosya-paylasimi', 'siparis-ajani'],
+  // Shows the theme showcase instead of related projects.
+  websites: [],
 }
 
 const UI = {
@@ -91,6 +93,20 @@ const PAGES = {
     de: ['System- und Datenintegration | PeakNova', 'Wir verbinden CRM, ERP, E-Commerce und Messaging über APIs, MuleSoft oder eine eigene Integrationsschicht.', ['Ihre Systeme ', 'als Einheit', '.'], 'Flüsse, die Ihre Systeme zusammenarbeiten lassen. Jede Übertragung wird protokolliert und wiederholt.',
       [['CRM und ERP', 'Hält Kunden, Aufträge und Bestand in beide Richtungen synchron.'], ['E-Commerce und Messaging', 'Verknüpft Bestellungen und Nachrichten mit Datensätzen.'], ['API- und MCP-Schicht', 'Bindet externe Systeme und KI-Agenten sicher an.'], ['Bereinigung und Migration', 'Entfernt Dubletten und überträgt Daten.']],
       [['Geht es auch ohne API?', 'Meist gibt es einen anderen Weg, etwa Dateien oder Datenbank; das klären wir in der Analyse.'], ['Ist MuleSoft nötig?', 'Nein. Je nach Bedarf API, MuleSoft oder unsere eigene Schicht.'], ['Was, wenn eine Übertragung stoppt?', 'Jeder Fluss wird protokolliert, wiederholt und gemeldet.']]],
+  },
+  websites: {
+    tr: ['Kurumsal Web Sitesi ve Hazır Temalar | PeakNova', 'Klinikler, yapı ve teknik servis firmaları için hazır temalarımızla kurumsal web sitesi kuruyoruz.', ['Hazır temayla ', 'kurumsal site', '.'], 'Sektörünüze göre tasarlanmış bir temayla başlar, marka, içerik ve alan adınızla yayına alırız.',
+      [['Sektöre özel tasarım', 'Klinik ve yapı işleri için ayrı temalar; hizmet, ekip ve proje sayfaları hazır gelir.'], ['İçeriği siz yönetirsiniz', 'Metin, görsel ve iletişim bilgilerini yönetim panelinden değiştirirsiniz.'], ['Randevu ve teklif', 'Telefon, WhatsApp, form ve sektöre göre randevu ya da maliyet hesaplama.'], ['Kurulum ve yayın', 'Alan adı, barındırma, SSL ve arama motoru ayarlarını biz yaparız.']],
+      [['Temayı kendi markama uyarlayabilir misiniz?', 'Evet. Logo, renk, metin ve görseller sizin işletmenize göre hazırlanır.'], ['Listede sektörüm yoksa?', 'İhtiyacınızı dinler, mevcut temalardan birini uyarlar ya da size özel tasarlarız.'], ['Fiyat nasıl belirleniyor?', 'İçerik miktarı, dil sayısı ve ek özelliklere göre. Kısa bir görüşmeden sonra net teklif veririz.']]],
+    en: ['Business Websites from Ready Themes | PeakNova', 'We build business websites for clinics and construction companies from our own themes.', ['A business site from a ', 'proven theme', '.'], 'We start from a theme designed for your sector and launch it with your brand, content and domain.',
+      [['Designed for the sector', 'Separate themes for clinics and trades, with service, team and project pages ready.'], ['You manage the content', 'Change text, images and contact details from the admin panel.'], ['Appointments and quotes', 'Phone, WhatsApp, forms and, by sector, appointments or a cost calculator.'], ['Setup and launch', 'We handle the domain, hosting, SSL and search engine settings.']],
+      [['Can you adapt a theme to my brand?', 'Yes. Logo, colours, text and images are prepared for your business.'], ['What if my sector is not listed?', 'We listen to what you need, then adapt a theme or design one for you.'], ['How is the price set?', 'By the amount of content, the number of languages and extra features. You get a clear quote after a short talk.']]],
+    fr: ['Sites d’entreprise à partir de nos thèmes | PeakNova', 'Nous créons des sites pour les cliniques et les entreprises du bâtiment à partir de nos propres thèmes.', ['Un site à partir d’un ', 'thème éprouvé', '.'], 'Nous partons d’un thème conçu pour votre secteur et le mettons en ligne avec votre marque, vos contenus et votre domaine.',
+      [['Conçu pour le secteur', 'Des thèmes distincts pour les cliniques et le bâtiment, avec pages services, équipe et projets.'], ['Vous gérez le contenu', 'Modifiez textes, images et coordonnées depuis l’administration.'], ['Rendez-vous et devis', 'Téléphone, WhatsApp, formulaires et, selon le secteur, rendez-vous ou estimateur de coût.'], ['Installation et mise en ligne', 'Nous gérons le domaine, l’hébergement, le SSL et les réglages de référencement.']],
+      [['Pouvez-vous adapter un thème à ma marque ?', 'Oui. Logo, couleurs, textes et images sont préparés pour votre entreprise.'], ['Et si mon secteur n’est pas listé ?', 'Nous écoutons votre besoin, puis adaptons un thème ou en concevons un pour vous.'], ['Comment le prix est-il fixé ?', 'Selon le volume de contenu, le nombre de langues et les fonctions ajoutées. Devis clair après un court échange.']]],
+    de: ['Firmenwebsites aus unseren Vorlagen | PeakNova', 'Wir bauen Websites für Kliniken und Bauunternehmen auf Basis eigener Vorlagen.', ['Firmenwebsite aus einer ', 'bewährten Vorlage', '.'], 'Wir starten mit einer Vorlage für Ihre Branche und veröffentlichen sie mit Ihrer Marke, Ihren Inhalten und Ihrer Domain.',
+      [['Für die Branche gestaltet', 'Eigene Vorlagen für Kliniken und Handwerk, mit Leistungs-, Team- und Projektseiten.'], ['Sie pflegen die Inhalte', 'Texte, Bilder und Kontaktdaten ändern Sie im Verwaltungsbereich.'], ['Termine und Anfragen', 'Telefon, WhatsApp, Formulare und je nach Branche Termine oder Kostenrechner.'], ['Einrichtung und Start', 'Wir übernehmen Domain, Hosting, SSL und Suchmaschinen-Einstellungen.']],
+      [['Passen Sie eine Vorlage an meine Marke an?', 'Ja. Logo, Farben, Texte und Bilder werden für Ihr Unternehmen aufbereitet.'], ['Was, wenn meine Branche fehlt?', 'Wir hören zu und passen eine Vorlage an oder gestalten eine für Sie.'], ['Wie wird der Preis festgelegt?', 'Nach Inhaltsumfang, Anzahl der Sprachen und Zusatzfunktionen. Nach einem kurzen Gespräch erhalten Sie ein klares Angebot.']]],
   },
 }
 

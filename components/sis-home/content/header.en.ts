@@ -14,6 +14,7 @@ export const headerEn: HeaderContent = {
       { title: "Custom software and SaaS", text: "Production-ready platforms, from the data model to the interface.", href: "/tr/solutions/custom-software/" },
       { title: "Salesforce and CRM", text: "Setup and cleanup that teams actually use.", href: "/tr/solutions/salesforce-crm/" },
       { title: "Integration and data", text: "Flows that make your systems work as one.", href: "/tr/solutions/integrations/" },
+      { title: "Business websites", text: "Ready-to-launch sites from sector-specific themes.", href: "/tr/solutions/websites/" },
     ],
     footText: "Every solution starts from a real operational problem.",
     footLink: { label: "All solutions", href: "/tr/solutions/salesforce-crm/" },

@@ -2,6 +2,7 @@ import React from 'react'
 import { notFound } from 'next/navigation'
 import Footer from '@/components/footer/Footer'
 import SfCard from '@/components/sf-projects/SfCard'
+import ThemeShowcase from '@/components/sf-projects/ThemeShowcase'
 import { Cta } from '@/components/sf-projects/SfShared'
 import JsonLd from '@/components/seo/JsonLd'
 import { getSfProjects } from '@/libs/sfProjects'
@@ -50,10 +51,14 @@ export default async function SolutionPage({ params }) {
             <div className="tiles four">
               {page.ui.steps.map(([title, text], i) => <article key={title}><span>{`0${i + 1}`}</span><b>{title}</b><p>{text}</p></article>)}
             </div>
-            <h2 className="h2 sub">{page.ui.work}</h2>
-            <div className="cards">
-              {related.map((item) => <SfCard key={item.slug} ui={workUi} item={item} locale={locale} />)}
-            </div>
+            {slug === 'websites' ? <ThemeShowcase locale={locale} /> : (
+              <>
+                <h2 className="h2 sub">{page.ui.work}</h2>
+                <div className="cards">
+                  {related.map((item) => <SfCard key={item.slug} ui={workUi} item={item} locale={locale} />)}
+                </div>
+              </>
+            )}
             <h2 className="h2 sub">{page.ui.faq}</h2>
             <div className="faq">
               {page.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
