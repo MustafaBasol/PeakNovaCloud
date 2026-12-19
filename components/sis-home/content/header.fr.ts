@@ -14,6 +14,7 @@ export const headerFr: HeaderContent = {
       { title: "Logiciel sur mesure et SaaS", text: "Des plateformes prêtes pour la production, du modèle de données à l'interface.", href: "/tr/solutions/custom-software/" },
       { title: "Salesforce et CRM", text: "Une mise en place et une remise en ordre que les équipes utilisent vraiment.", href: "/tr/solutions/salesforce-crm/" },
       { title: "Intégration et données", text: "Des flux qui font travailler vos systèmes comme un seul ensemble.", href: "/tr/solutions/integrations/" },
+      { title: "Sites d’entreprise", text: "Des sites prêts à publier à partir de thèmes métier.", href: "/tr/solutions/websites/" },
     ],
     footText: "Chaque solution part d'un vrai problème de travail.",
     footLink: { label: "Toutes les solutions", href: "/tr/solutions/salesforce-crm/" },

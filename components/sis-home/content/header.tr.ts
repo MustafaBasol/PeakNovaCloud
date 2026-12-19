@@ -44,6 +44,7 @@ export const headerTr: HeaderContent = {
       { title: "Özel yazılım ve SaaS", text: "Veri modelinden arayüze üretime hazır platformlar.", href: "/tr/solutions/custom-software/" },
       { title: "Salesforce ve CRM", text: "Ekiplerin gerçekten kullandığı kurulum ve toparlama.", href: "/tr/solutions/salesforce-crm/" },
       { title: "Entegrasyon ve veri", text: "Sistemlerinizi tek bir bütün gibi çalıştıran akışlar.", href: "/tr/solutions/integrations/" },
+      { title: "Kurumsal web sitesi", text: "Sektöre özel hazır temalarla yayına hazır siteler.", href: "/tr/solutions/websites/" },
     ],
     footText: "Her çözüm gerçek bir iş sorunuyla başlar.",
     footLink: { label: "Tüm çözümler", href: "/tr/solutions/salesforce-crm/" },

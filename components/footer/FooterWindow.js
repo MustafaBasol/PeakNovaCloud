@@ -12,6 +12,7 @@ const ICONS = {
   'custom-software': <path d="M12 4l9 4.5-9 4.5-9-4.5zM3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5" />,
   'salesforce-crm': <><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9.5h18M9 9.5V20" /></>,
   integrations: <path d="M3 5h4c5 0 4 7 9 7h5M3 12h18M3 19h4c5 0 4-7 9-7" />,
+  websites: <><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18M6.5 6.6h.01M9 6.6h.01" /></>,
   projects: <><rect x="3" y="7" width="18" height="13" rx="2.5" /><path d="M8.5 7V4.5h7V7M3 12.5h18" /></>,
   about: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="2.5" /></>,
   blogs: <path d="M4 6h16M4 11h16M4 16h10" />,
