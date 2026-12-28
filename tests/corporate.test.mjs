@@ -4,6 +4,7 @@ import { createRequire } from 'node:module'
 import { sanitizeBlogContent } from '../libs/blogContent.js'
 
 import { LOCALES } from '../libs/seo.js'
+import { policyFor } from '../libs/policy.js'
 import { kvkkFor } from '../libs/kvkk.js'
 
 const { BLOGS } = createRequire(import.meta.url)('../prisma/content.js')
@@ -33,5 +34,6 @@ test('the data notice says the same in every language', () => {
   for (const locale of LOCALES) {
     assert.deepEqual(shape(kvkkFor(locale)), shape(kvkkFor('tr')), locale)
     assert.equal(kvkkFor(locale).form.length, 3)
+    assert.equal(policyFor(locale).rest.length, policyFor('tr').rest.length)
   }
 })

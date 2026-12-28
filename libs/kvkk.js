@@ -31,11 +31,12 @@ const KVKK = {
     sections: [
       { title: 'Verileri nasıl topluyoruz?', body: ['Verileriniz, doldurduğunuz iletişim formu, bize gönderdiğiniz e-postalar, siteyle kurduğunuz bağlantı ve izin verdiğiniz çerezler aracılığıyla elektronik ortamda, otomatik yollarla toplanır.'] },
       { title: 'Verileri kimlerle paylaşıyoruz?', body: ['Verilerinizi satmayız ve reklam amacıyla kimseye vermeyiz. Yalnızca aşağıdaki alıcılara, belirtilen amaçla sınırlı olarak aktarırız:'], list: [
-        'Google: iletişim formundan gelen mesajların e-postayla iletilmesi; izin verdiyseniz ziyaret ölçümü',
+        'Hostinger: iletişim formundan gelen mesajların iletildiği ve saklandığı e-posta hizmeti',
+        'Google: izin verdiyseniz ziyaret ölçümü',
         'Cloudflare: sitenin güvenliği ve hızlı açılması',
         'Barındırma hizmeti sağlayıcımız: sitenin çalıştırılması',
         'Yetkili kamu kurumları ve yargı mercileri: kanunen zorunlu olan taleplerin karşılanması',
-      ], after: ['Google ve Cloudflare’in sunucuları yurt dışında bulunabilir. Bu nedenle adınız, iletişim bilgileriniz, mesajınız ve bağlantı bilgileriniz yukarıdaki amaçlarla yurt dışına aktarılabilir. Yurt dışına aktarım, Kanun’un 9. maddesine tabidir.'] },
+      ], after: ['Hostinger, Google ve Cloudflare’in sunucuları yurt dışında bulunabilir. Bu nedenle adınız, iletişim bilgileriniz, mesajınız ve bağlantı bilgileriniz yukarıdaki amaçlarla yurt dışına aktarılabilir. Yurt dışına aktarım, Kanun’un 9. maddesine tabidir.'] },
       { title: 'Verileri ne kadar saklıyoruz?', body: ['Talebiniz sonuçlanana ve aramızdaki görüşme bitene kadar saklarız. Birlikte çalışmaya başlarsak kayıtlar, sözleşme süresince ve ilgili mevzuatın öngördüğü süre boyunca tutulur. İşleme sebebi ortadan kalktığında verileri siler, yok eder veya anonim hâle getiririz.', 'Çerezlerin süreleri Gizlilik Politikası’nda yazar.'] },
       { title: 'Haklarınız', body: ['Kanun’un 11. maddesine göre bize başvurarak:'], list: [
         'kişisel verilerinizin işlenip işlenmediğini öğrenebilir, işlenmişse bilgi isteyebilirsiniz,',
@@ -72,11 +73,12 @@ const KVKK = {
     sections: [
       { title: 'How do we collect the data?', body: ['We collect your data electronically and by automated means, through the contact form you fill in, the emails you send us, your connection to the site and the cookies you allow.'] },
       { title: 'Who do we share it with?', body: ['We do not sell your data or give it to anyone for advertising. We transfer it only to the recipients below, for the stated purpose:'], list: [
-        'Google: delivering contact form messages by email and, with your consent, measuring visits',
+        'Hostinger: the email service that delivers and stores contact form messages',
+        'Google: measuring visits, with your consent',
         'Cloudflare: site security and speed',
         'Our hosting provider: running the site',
         'Competent public authorities and courts: meeting requests required by law',
-      ], after: ['Google and Cloudflare may use servers outside Türkiye. Your name, contact details, message and connection data may therefore be transferred abroad for the purposes above. Transfers abroad are subject to Article 9 of the Law.'] },
+      ], after: ['Hostinger, Google and Cloudflare may use servers outside Türkiye. Your name, contact details, message and connection data may therefore be transferred abroad for the purposes above. Transfers abroad are subject to Article 9 of the Law.'] },
       { title: 'How long do we keep it?', body: ['We keep it until your request is settled and our discussion has ended. If we start working together, records are kept for the term of the contract and for the period required by law. When the reason for processing ends, we delete, destroy or anonymise the data.', 'Cookie periods are listed in the Privacy Policy.'] },
       { title: 'Your rights', body: ['Under Article 11 of the Law, you can apply to us to:'], list: [
         'learn whether your personal data is processed and request information about it,',
@@ -113,11 +115,12 @@ const KVKK = {
     sections: [
       { title: 'Comment collectons-nous les données ?', body: ['Vos données sont collectées par voie électronique et automatisée : formulaire de contact, e-mails que vous nous envoyez, connexion au site et cookies que vous autorisez.'] },
       { title: 'Avec qui les partageons-nous ?', body: ['Nous ne vendons pas vos données et ne les transmettons à personne à des fins publicitaires. Nous les transférons uniquement aux destinataires suivants, pour la finalité indiquée :'], list: [
-        'Google : envoi par e-mail des messages du formulaire et, avec votre accord, mesure des visites',
+        'Hostinger : service e-mail qui achemine et conserve les messages du formulaire',
+        'Google : mesure des visites, avec votre accord',
         'Cloudflare : sécurité et rapidité du site',
         'Notre hébergeur : fonctionnement du site',
         'Autorités publiques et juridictions compétentes : réponse aux demandes imposées par la loi',
-      ], after: ['Google et Cloudflare peuvent utiliser des serveurs situés hors de Turquie. Votre nom, vos coordonnées, votre message et vos données de connexion peuvent donc être transférés à l’étranger pour les finalités ci-dessus. Ces transferts sont soumis à l’article 9 de la Loi.'] },
+      ], after: ['Hostinger, Google et Cloudflare peuvent utiliser des serveurs situés hors de Turquie. Votre nom, vos coordonnées, votre message et vos données de connexion peuvent donc être transférés à l’étranger pour les finalités ci-dessus. Ces transferts sont soumis à l’article 9 de la Loi.'] },
       { title: 'Combien de temps les conservons-nous ?', body: ['Jusqu’au traitement de votre demande et à la fin de nos échanges. Si nous travaillons ensemble, les documents sont conservés pendant la durée du contrat et la durée prévue par la réglementation. Lorsque le motif du traitement disparaît, nous supprimons, détruisons ou anonymisons les données.', 'La durée des cookies figure dans la politique de confidentialité.'] },
       { title: 'Vos droits', body: ['Selon l’article 11 de la Loi, vous pouvez nous demander :'], list: [
         'si vos données personnelles sont traitées et, le cas échéant, des informations à ce sujet,',
@@ -154,11 +157,12 @@ const KVKK = {
     sections: [
       { title: 'Wie erheben wir die Daten?', body: ['Wir erheben Ihre Daten elektronisch und automatisiert: über das Kontaktformular, Ihre E-Mails, Ihre Verbindung zur Website und die von Ihnen erlaubten Cookies.'] },
       { title: 'An wen geben wir sie weiter?', body: ['Wir verkaufen Ihre Daten nicht und geben sie nicht zu Werbezwecken weiter. Wir übermitteln sie nur an diese Empfänger und nur für den genannten Zweck:'], list: [
-        'Google: Zustellung der Formularnachrichten per E-Mail und, mit Ihrer Einwilligung, Besuchsmessung',
+        'Hostinger: E-Mail-Dienst, der Formularnachrichten zustellt und speichert',
+        'Google: Besuchsmessung, mit Ihrer Einwilligung',
         'Cloudflare: Sicherheit und Geschwindigkeit der Website',
         'Unser Hosting-Anbieter: Betrieb der Website',
         'Zuständige Behörden und Gerichte: Erfüllung gesetzlich vorgeschriebener Anfragen',
-      ], after: ['Google und Cloudflare können Server außerhalb der Türkei nutzen. Name, Kontaktdaten, Nachricht und Verbindungsdaten können daher für die genannten Zwecke ins Ausland übermittelt werden. Für diese Übermittlung gilt Artikel 9 des Gesetzes.'] },
+      ], after: ['Hostinger, Google und Cloudflare können Server außerhalb der Türkei nutzen. Name, Kontaktdaten, Nachricht und Verbindungsdaten können daher für die genannten Zwecke ins Ausland übermittelt werden. Für diese Übermittlung gilt Artikel 9 des Gesetzes.'] },
       { title: 'Wie lange speichern wir sie?', body: ['Bis Ihre Anfrage erledigt und unser Austausch beendet ist. Arbeiten wir zusammen, bewahren wir Unterlagen für die Vertragsdauer und die gesetzlich vorgesehene Zeit auf. Entfällt der Grund der Verarbeitung, löschen, vernichten oder anonymisieren wir die Daten.', 'Die Laufzeiten der Cookies stehen in der Datenschutzerklärung.'] },
       { title: 'Ihre Rechte', body: ['Nach Artikel 11 des Gesetzes können Sie bei uns:'], list: [
         'erfahren, ob Ihre Daten verarbeitet werden, und Auskunft darüber verlangen,',

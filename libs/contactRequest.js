@@ -8,6 +8,12 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const PHONE = /^\+?[0-9][0-9\s().-]{6,30}$/
 const IP = /^[0-9a-fA-F:.]+$/
 
+/** SMTP_HOST wins. Otherwise a Gmail account uses Gmail and every other address uses Hostinger, which hosts peaknovas.com mail. */
+export function smtpHost(env) {
+  if (env.SMTP_HOST) return env.SMTP_HOST
+  return /@gmail\.com$/i.test(env.MAIL_USER || '') ? 'smtp.gmail.com' : 'smtp.hostinger.com'
+}
+
 export function resetRateLimit() {
   hits.clear()
 }

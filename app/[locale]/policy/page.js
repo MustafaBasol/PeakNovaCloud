@@ -1,107 +1,59 @@
-
-import { getLocale, getTranslations } from 'next-intl/server';
-import CookieSettingsButton from '@/components/analytics/CookieSettingsButton';
-import { gaId } from '@/libs/analytics';
-import { staticSeo } from '@/libs/seo';
-import Footer from '@/components/footer/Footer';
-import '@/components/sf-projects/sf-projects.css';
+import Link from 'next/link'
+import { getLocale } from 'next-intl/server'
+import CookieSettingsButton from '@/components/analytics/CookieSettingsButton'
+import Footer from '@/components/footer/Footer'
+import '@/components/sf-projects/sf-projects.css'
+import { gaId } from '@/libs/analytics'
+import { formatDate } from '@/libs/blogUi'
+import { COMPANY, kvkkFor } from '@/libs/kvkk'
+import { POLICY_UPDATED, policyFor } from '@/libs/policy'
+import { staticSeo } from '@/libs/seo'
 
 export async function generateMetadata({ params }) {
-  const { locale } = await params;
-  return staticSeo(locale, 'policy', '/policy');
+  const { locale } = await params
+  return staticSeo(locale, 'policy', '/policy')
 }
 
 export default async function PrivacyPolicy() {
-  const t = await getTranslations('PrivacyPolicy');
-  const locale = await getLocale();
-  const analytics = Boolean(gaId());
+  const locale = await getLocale()
+  const t = policyFor(locale)
+  const { cookies } = t
+  const analytics = Boolean(gaId())
+  const rows = analytics ? [...cookies.necessary, ...cookies.ga] : cookies.necessary
 
   return (
-    <div className="pj">
-    <div className="legal">
-      <h1 className="text-3xl font-bold mb-4">{t('title')}</h1>
-      <p className="text-sm mb-6">{t('lastUpdated')}</p>
-      <p className="mb-4">{t('description')}</p>
-      
-      <h2 className="text-2xl font-semibold mt-6 mb-4">{t('interpretationTitle')}</h2>
-      <h3 className="text-xl font-semibold mt-4 mb-2">{t('interpretationSubtitle')}</h3>
-      <p className="mb-4">{t('interpretationText')}</p>
-      
-      <h3 className="text-xl font-semibold mt-4 mb-2">{t('definitionsTitle')}</h3>
-      <p className="mb-2">{t('definitionsIntro')}</p>
-      <ul className="list-disc list-inside mb-6">
-        <li className="mb-2">
-          <strong>{t('accountTitle')}</strong> {t('accountText')}
-        </li>
-        <li className="mb-2">
-          <strong>{t('affiliateTitle')}</strong> {t('affiliateText')}
-        </li>
-        <li className="mb-2">
-          <strong>{t('companyTitle')}</strong> {t('companyText')}
-        </li>
-        <li className="mb-2">
-          <strong>{t('cookiesTitle')}</strong> {t('cookiesText')}
-        </li>
-        <li className="mb-2">
-          <strong>{t('countryTitle')}</strong> {t('countryText')}
-        </li>
-        <li className="mb-2">
-          <strong>{t('deviceTitle')}</strong> {t('deviceText')}
-        </li>
-      </ul>
+    <main>
+      <div className="pj">
+        <div className="legal legal-doc">
+          <h1>{t.title}</h1>
+          <p className="legal-date">{t.updated}: {formatDate(POLICY_UPDATED, locale)}</p>
+          <p>{t.intro}</p>
 
-      <h2 className="text-2xl font-semibold mt-6 mb-4">{t('dataCollectionTitle')}</h2>
-      <h3 className="text-xl font-semibold mt-4 mb-2">{t('dataTypesTitle')}</h3>
-      <h4 className="text-lg font-semibold mt-2 mb-2">{t('personalDataTitle')}</h4>
-      <p className="mb-4">{t('personalDataText')}</p>
-      <ul className="list-disc list-inside mb-6">
-        <li>{t('email')}</li>
-        <li>{t('phone')}</li>
-        <li>{t('usageData')}</li>
-      </ul>
+          <h2>{t.share[0]}</h2>
+          <p>{t.share[1]}</p>
+          <p>{t.share[2]} <Link href={`/${locale}/kvkk`}>{kvkkFor(locale).title}</Link></p>
 
-      <h2 id="cerezler" className="text-2xl font-semibold mt-6 mb-4">{t('trackingTitle')}</h2>
-      <p className="mb-4">{t(analytics ? 'trackingTextAnalytics' : 'trackingText')}</p>
-      <ul className="list-disc list-inside mb-6">
-        <li>
-          <strong>{t('cookieLangLabel')}</strong> {t('cookieLang')}
-        </li>
-        <li>
-          <strong>{t('cookieAdminLabel')}</strong> {t('cookieAdmin')}
-        </li>
-        {analytics ? (
-          <>
-            <li>
-              <strong>{t('cookieGaLabel')}</strong> {t('cookieGa')}
-            </li>
-            <li>
-              <strong>{t('cookieConsentLabel')}</strong> {t('cookieConsent')}
-            </li>
-          </>
-        ) : null}
-      </ul>
-      <p className="mb-4">{t('cookiesTypes')}</p>
-      {analytics ? <p className="mb-4"><CookieSettingsButton locale={locale} className="btn" /></p> : null}
-      <h2 className="text-2xl font-semibold mt-6 mb-4">{t('useOfDataTitle')}</h2>
-      <p className="mb-4">{t('useOfDataText')}</p>
-      <ul className="list-disc list-inside mb-6">
-        <li>{t('provideService')}</li>
-        <li>{t('manageAccount')}</li>
-        <li>{t('contactYou')}</li>
-      </ul>
+          <h2 id="cerezler">{cookies.title}</h2>
+          <p>{analytics ? cookies.withGa : cookies.without}</p>
+          <table>
+            <thead><tr>{cookies.heads.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row[0]}>{row.map((cell, i) => <td key={cookies.heads[i]} data-head={cookies.heads[i]}>{cell}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+          <p>{cookies.security} {cookies.manage}</p>
+          {analytics ? <p><CookieSettingsButton locale={locale} className="btn" /></p> : null}
 
-      <h2 className="text-2xl font-semibold mt-6 mb-4">{t('contactUsTitle')}</h2>
-      <p>{t('contactUsText')}</p>
-      <ul className="list-disc list-inside mt-4">
-        <li>
-          {t('emailLabel')}: 
-          <a href="mailto:info@peaknovas.com" className="hover:underline">
-            info@peaknovas.com
-          </a>
-        </li>
-      </ul>
-    </div>
-    <div style={{ height: 80 }} />
-    </div>
-  );
+          {t.rest.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
+
+          <h2>{t.contact[0]}</h2>
+          <p>{t.contact[1]} <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p>
+        </div>
+        <div style={{ height: 80 }} />
+      </div>
+      <Footer />
+    </main>
+  )
 }

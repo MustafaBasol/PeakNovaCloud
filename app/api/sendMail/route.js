@@ -1,11 +1,10 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer'
-import { processContact } from '@/libs/contactRequest'
+import { processContact, smtpHost } from '@/libs/contactRequest'
 
 async function sendWithSmtp(message) {
   const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    host: 'smtp.gmail.com',
+    host: smtpHost(process.env),
     port: 465,
     secure: true,
     auth: {
