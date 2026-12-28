@@ -53,8 +53,8 @@ export const headerTr: HeaderContent = {
     navHref: "/tr/#products",
     items: [
       { name: "NoraMedi", status: "Yayında", text: "Diş klinikleri ve klinik grupları için işletim platformu.", href: "https://noramedi.com/" },
-      { name: "NoraCRM", status: "Kendi ürünümüz", text: "Her sektörden satış ekibi için CRM.", href: "/tr/#products" },
-      { name: "NoraStok", status: "Kendi ürünümüz", text: "Depo, mağaza ve klinikler için stok ve tedarik yönetimi.", href: "/tr/#products" },
+      { name: "NoraCRM", status: "Çok yakında", text: "Her sektörden satış ekibi için CRM.", href: "/tr/#products" },
+      { name: "NoraStok", status: "Çok yakında", text: "Depo, mağaza ve klinikler için stok ve tedarik yönetimi.", href: "/tr/#products" },
       { name: "Nora PACS", status: "Çok yakında", text: "Röntgen ve tomografi görüntüleri için arşiv.", href: "/tr/#products" },
     ],
     footText: "Önerdiğimiz mimariyi önce kendi ürünlerimizde çalıştırıyoruz.",

@@ -132,6 +132,24 @@
 .pj .legal{max-width:820px;margin:32px auto 0;padding:40px;background:#FFFFFF;border:1px solid #CCDCEF;border-radius:24px;line-height:1.65;font-size:16px}
 .pj .legal h1,.pj .legal h2,.pj .legal h3{font-family:var(--sf-serif),Georgia,serif;font-weight:400;line-height:1.2}
 .pj .legal a{color:#1558A5}
+.pj .legal-doc h1{font-size:clamp(30px,4vw,42px);margin:0 0 8px}
+.pj .legal-doc h2{font-size:26px;margin:40px 0 12px}
+.pj .legal-doc p{margin:0 0 14px}
+.pj .legal-doc .legal-date{color:#4B5668;font-size:15px;margin-bottom:24px}
+.pj .legal-doc ul{list-style:disc;margin:0 0 14px;padding-left:22px}
+.pj .legal-doc li{margin-bottom:6px}
+.pj .legal-doc a{text-decoration:underline;text-underline-offset:3px}
+.pj .legal-doc table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:15px;line-height:1.5}
+.pj .legal-doc th,.pj .legal-doc td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid #CCDCEF;width:33.33%}
+.pj .legal-doc th{font-weight:600;border-bottom-color:#7391B6}
+@media (max-width:700px){
+  .pj .legal-doc thead{display:none}
+  .pj .legal-doc tr{display:block;padding:14px 0;border-bottom:1px solid #CCDCEF}
+  .pj .legal-doc td{display:block;width:auto;padding:0 0 8px;border:0}
+  .pj .legal-doc td::before{content:attr(data-head);display:block;font-size:13px;font-weight:600;color:#4B5668}
+}
+.pj .form .notice{margin:0;font-size:15px;line-height:1.5}
+.pj .form .notice a{color:#1558A5;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:900px){
   .pj .split,.pj .wide-intro{padding-left:20px;padding-right:20px}
   .pj .split > .intro,.pj .split > .form{grid-column:1 / -1}

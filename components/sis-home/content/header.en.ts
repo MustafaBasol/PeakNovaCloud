@@ -23,8 +23,8 @@ export const headerEn: HeaderContent = {
     navHref: "/tr/#products",
     items: [
       { name: "NoraMedi", status: "Live", text: "The operating platform for dental clinics and clinic groups.", href: "https://noramedi.com/" },
-      { name: "NoraCRM", status: "Our product", text: "A CRM for sales teams in any sector.", href: "/tr/#products" },
-      { name: "NoraStok", status: "Our product", text: "Stock and supply management for warehouses, shops and clinics.", href: "/tr/#products" },
+      { name: "NoraCRM", status: "Coming soon", text: "A CRM for sales teams in any sector.", href: "/tr/#products" },
+      { name: "NoraStok", status: "Coming soon", text: "Stock and supply management for warehouses, shops and clinics.", href: "/tr/#products" },
       { name: "Nora PACS", status: "Coming soon", text: "An archive for X-ray and CT images.", href: "/tr/#products" },
     ],
     footText: "We run the architecture we recommend on our own products first.",

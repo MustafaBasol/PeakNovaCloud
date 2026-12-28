@@ -23,8 +23,8 @@ export const headerDe: HeaderContent = {
     navHref: "/tr/#products",
     items: [
       { name: "NoraMedi", status: "Live", text: "Die Betriebsplattform für Zahnkliniken und Klinikgruppen.", href: "https://noramedi.com/" },
-      { name: "NoraCRM", status: "Unser Produkt", text: "Ein CRM für Vertriebsteams aller Branchen.", href: "/tr/#products" },
-      { name: "NoraStok", status: "Unser Produkt", text: "Lager- und Einkaufsverwaltung für Lager, Geschäfte und Kliniken.", href: "/tr/#products" },
+      { name: "NoraCRM", status: "Demnächst", text: "Ein CRM für Vertriebsteams aller Branchen.", href: "/tr/#products" },
+      { name: "NoraStok", status: "Demnächst", text: "Lager- und Einkaufsverwaltung für Lager, Geschäfte und Kliniken.", href: "/tr/#products" },
       { name: "Nora PACS", status: "Demnächst", text: "Ein Archiv für Röntgen- und CT-Bilder.", href: "/tr/#products" },
     ],
     footText: "Die Architektur, die wir empfehlen, betreiben wir zuerst auf unseren eigenen Produkten.",

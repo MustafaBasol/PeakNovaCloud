@@ -5,6 +5,7 @@ import CookieSettingsButton from '@/components/analytics/CookieSettingsButton'
 import { headerFor, localizeHeader } from '@/components/sis-home/content/header'
 import { instrumentSans, newsreader } from '@/components/sis-home/components/fonts'
 import { gaId } from '@/libs/analytics'
+import { kvkkFor } from '@/libs/kvkk'
 import FooterWindow from './FooterWindow'
 import { FOOTER } from './footerContent'
 import './footer.css'
@@ -29,6 +30,7 @@ export default async function Footer() {
           <span>Fikirtepe Mah. Rüzgar Sk. A1 Blok No: 44 A İç Kapı No: 18, Kadıköy / İstanbul</span>
         </address>
         <Link href={`/${locale}/policy`}>{t.policy}</Link>
+        <Link href={`/${locale}/kvkk`}>{kvkkFor(locale).link}</Link>
         {gaId() ? <CookieSettingsButton locale={locale} className="pnf-link" /> : null}
         <nav className="pnf-lang" aria-label={t.lang}>
           {LANGS.map((l) => <a key={l} href={`/${l}`} hrefLang={l} aria-current={l === locale ? 'true' : undefined}>{l.toUpperCase()}</a>)}

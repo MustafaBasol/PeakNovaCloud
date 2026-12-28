@@ -35,8 +35,8 @@ const tr: CorporateContent = {
     lead: "Her ürün tek başına çalışır, NoraMedi ile birlikte de kullanılır.",
     items: [
       { name: "NoraMedi", audience: "Diş klinikleri", text: "Diş klinikleri ve klinik grupları için yönetim platformu. Hasta, randevu, tedavi ve ödeme tek panelde.", features: "WhatsApp ve Instagram mesajları, çoklu şube, hekim hakedişi, laboratuvar takibi", href: "https://noramedi.com/", link: "NoraMedi'yi inceleyin" },
-      { name: "NoraCRM", audience: "Satış ekipleri", text: "Her sektörden satış ekibi için CRM. İlk talepten teklife kadar bütün süreç aynı yerde ilerler.", features: "Satış hattı, teklif hazırlama, satış hedefleri, otomasyon kuralları, şube bazlı yetki", href: "/contact", link: "NoraCRM için görüşelim" },
-      { name: "NoraStok", audience: "Depo ve tedarik", text: "Klinik, laboratuvar, teknik servis, mağaza ve depolar için stok ve tedarik yönetimi.", features: "Lot ve son kullanma tarihi, barkod okutma, sayım, zimmet, tedarikçi ve alış faturası", href: "/contact", link: "NoraStok için görüşelim" },
+      { name: "NoraCRM", audience: "Satış ekipleri", text: "Her sektörden satış ekibi için CRM. İlk talepten teklife kadar bütün süreç aynı yerde ilerler.", features: "Satış hattı, teklif hazırlama, satış hedefleri, otomasyon kuralları, şube bazlı yetki", status: "Çok yakında" },
+      { name: "NoraStok", audience: "Depo ve tedarik", text: "Klinik, laboratuvar, teknik servis, mağaza ve depolar için stok ve tedarik yönetimi.", features: "Lot ve son kullanma tarihi, barkod okutma, sayım, zimmet, tedarikçi ve alış faturası", status: "Çok yakında" },
       { name: "Nora PACS", audience: "Tıbbi görüntü arşivi", text: "Röntgen ve tomografi görüntülerini saklayan, hekimin tarayıcıdan ulaştığı görüntü arşivi.", features: "DICOM ve JPG desteği, NoraMedi ile veya tek başına kullanım", status: "Çok yakında" },
     ],
   },
@@ -94,8 +94,8 @@ const en: CorporateContent = {
     lead: "Each product works on its own and can also be used together with NoraMedi.",
     items: [
       { name: "NoraMedi", audience: "Dental clinics", text: "The management platform for dental clinics and clinic groups. Patients, appointments, treatments and payments in one place.", features: "WhatsApp and Instagram messages, multiple branches, dentist commissions, lab tracking", href: "https://noramedi.com/", link: "Explore NoraMedi" },
-      { name: "NoraCRM", audience: "Sales teams", text: "A CRM for sales teams in any sector. Everything from first enquiry to quote moves forward in one place.", features: "Sales pipeline, quotes, sales targets, automation rules, access by branch", href: "/contact", link: "Talk to us about NoraCRM" },
-      { name: "NoraStok", audience: "Stock and supply", text: "Stock and supply management for clinics, laboratories, repair services, shops and warehouses.", features: "Batches and expiry dates, barcode scanning, stock counts, custody, suppliers and purchase invoices", href: "/contact", link: "Talk to us about NoraStok" },
+      { name: "NoraCRM", audience: "Sales teams", text: "A CRM for sales teams in any sector. Everything from first enquiry to quote moves forward in one place.", features: "Sales pipeline, quotes, sales targets, automation rules, access by branch", status: "Coming soon" },
+      { name: "NoraStok", audience: "Stock and supply", text: "Stock and supply management for clinics, laboratories, repair services, shops and warehouses.", features: "Batches and expiry dates, barcode scanning, stock counts, custody, suppliers and purchase invoices", status: "Coming soon" },
       { name: "Nora PACS", audience: "Medical image archive", text: "An archive for X-ray and CT images that clinicians open in their browser.", features: "DICOM and JPG support, with NoraMedi or on its own", status: "Coming soon" },
     ],
   },
@@ -153,8 +153,8 @@ const fr: CorporateContent = {
     lead: "Chaque produit fonctionne seul et peut aussi s’utiliser avec NoraMedi.",
     items: [
       { name: "NoraMedi", audience: "Cabinets dentaires", text: "La plateforme de gestion des cabinets et groupes dentaires. Patients, rendez-vous, soins et paiements au même endroit.", features: "Messages WhatsApp et Instagram, plusieurs sites, rémunération des praticiens, suivi du laboratoire", href: "https://noramedi.com/", link: "Découvrir NoraMedi" },
-      { name: "NoraCRM", audience: "Équipes commerciales", text: "Un CRM pour les équipes commerciales de tous secteurs. De la première demande au devis, tout avance au même endroit.", features: "Pipeline, devis, objectifs de vente, règles d’automatisation, droits par site", href: "/contact", link: "Parlons de NoraCRM" },
-      { name: "NoraStok", audience: "Stock et achats", text: "Gestion des stocks et des achats pour cabinets, laboratoires, services techniques, magasins et entrepôts.", features: "Lots et dates de péremption, lecture de codes-barres, inventaires, attribution du matériel, fournisseurs et factures d’achat", href: "/contact", link: "Parlons de NoraStok" },
+      { name: "NoraCRM", audience: "Équipes commerciales", text: "Un CRM pour les équipes commerciales de tous secteurs. De la première demande au devis, tout avance au même endroit.", features: "Pipeline, devis, objectifs de vente, règles d’automatisation, droits par site", status: "Bientôt disponible" },
+      { name: "NoraStok", audience: "Stock et achats", text: "Gestion des stocks et des achats pour cabinets, laboratoires, services techniques, magasins et entrepôts.", features: "Lots et dates de péremption, lecture de codes-barres, inventaires, attribution du matériel, fournisseurs et factures d’achat", status: "Bientôt disponible" },
       { name: "Nora PACS", audience: "Archive d’images médicales", text: "Une archive de radiographies et de scanners que le praticien ouvre dans son navigateur.", features: "Formats DICOM et JPG, avec NoraMedi ou seul", status: "Bientôt disponible" },
     ],
   },
@@ -212,8 +212,8 @@ const de: CorporateContent = {
     lead: "Jedes Produkt läuft eigenständig und lässt sich auch mit NoraMedi verwenden.",
     items: [
       { name: "NoraMedi", audience: "Zahnkliniken", text: "Die Verwaltungsplattform für Zahnkliniken und Klinikgruppen. Patienten, Termine, Behandlungen und Zahlungen an einem Ort.", features: "WhatsApp- und Instagram-Nachrichten, mehrere Standorte, Behandlerabrechnung, Laborverfolgung", href: "https://noramedi.com/", link: "NoraMedi ansehen" },
-      { name: "NoraCRM", audience: "Vertriebsteams", text: "Ein CRM für Vertriebsteams aller Branchen. Von der ersten Anfrage bis zum Angebot läuft alles an einem Ort.", features: "Vertriebspipeline, Angebote, Verkaufsziele, Automatisierungsregeln, Rechte je Standort", href: "/contact", link: "Über NoraCRM sprechen" },
-      { name: "NoraStok", audience: "Lager und Einkauf", text: "Lager- und Einkaufsverwaltung für Kliniken, Labore, technische Dienste, Geschäfte und Lagerhäuser.", features: "Chargen und Ablaufdaten, Barcode-Scan, Inventur, Geräteausgabe, Lieferanten und Eingangsrechnungen", href: "/contact", link: "Über NoraStok sprechen" },
+      { name: "NoraCRM", audience: "Vertriebsteams", text: "Ein CRM für Vertriebsteams aller Branchen. Von der ersten Anfrage bis zum Angebot läuft alles an einem Ort.", features: "Vertriebspipeline, Angebote, Verkaufsziele, Automatisierungsregeln, Rechte je Standort", status: "Demnächst" },
+      { name: "NoraStok", audience: "Lager und Einkauf", text: "Lager- und Einkaufsverwaltung für Kliniken, Labore, technische Dienste, Geschäfte und Lagerhäuser.", features: "Chargen und Ablaufdaten, Barcode-Scan, Inventur, Geräteausgabe, Lieferanten und Eingangsrechnungen", status: "Demnächst" },
       { name: "Nora PACS", audience: "Medizinisches Bildarchiv", text: "Ein Archiv für Röntgen- und CT-Bilder, das Behandler im Browser öffnen.", features: "DICOM und JPG, mit NoraMedi oder eigenständig", status: "Demnächst" },
     ],
   },

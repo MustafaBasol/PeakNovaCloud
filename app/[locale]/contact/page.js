@@ -3,6 +3,7 @@ import Footer from '@/components/footer/Footer'
 import ContactForm from '@/components/sf-pages/ContactForm'
 import '@/components/sf-projects/sf-projects.css'
 import { getPage } from '@/libs/serverData'
+import { kvkkFor } from '@/libs/kvkk'
 import { staticSeo } from '@/libs/seo'
 
 const COPY = {
@@ -34,7 +35,7 @@ export default async function ContactPage() {
               {intro?.description ? <p className="lead">{intro.description}</p> : null}
               <p className="direct">{copy.direct}<a className="tlink" href="mailto:info@peaknovas.com">info@peaknovas.com</a></p>
             </div>
-            <ContactForm copy={copy} />
+            <ContactForm copy={copy} notice={kvkkFor(locale).form} noticeHref={`/${locale}/kvkk`} />
           </div>
         </section>
       </div>
