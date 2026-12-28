@@ -27,6 +27,7 @@ Zorunlu:
 
 Opsiyonel:
 
+- `SMTP_HOST` (bos birakilirsa `smtp.hostinger.com`)
 - `MAIL_USER`
 - `MAIL_PASS`
 - `EMAIL`

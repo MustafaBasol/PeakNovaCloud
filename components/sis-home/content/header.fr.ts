@@ -20,13 +20,15 @@ export const headerFr: HeaderContent = {
     footLink: { label: "Toutes les solutions", href: "/tr/solutions/salesforce-crm/" },
   },
   products: {
-    navHref: "/tr/products/",
+    navHref: "/tr/#products",
     items: [
       { name: "NoraMedi", status: "En ligne", text: "La plateforme d'exploitation pour les cabinets dentaires et les groupes de cliniques.", href: "https://noramedi.com/" },
-      { name: "YapiFin", status: "Notre produit", text: "Suivi des recettes, des dépenses et du budget par projet, pour les entreprises de construction.", href: "/tr/products/yapifin/" },
+      { name: "NoraCRM", status: "Bientôt disponible", text: "Un CRM pour les équipes commerciales de tous secteurs.", href: "/tr/#products" },
+      { name: "NoraStok", status: "Bientôt disponible", text: "Gestion des stocks et des achats pour entrepôts, magasins et cabinets.", href: "/tr/#products" },
+      { name: "Nora PACS", status: "Bientôt disponible", text: "Une archive de radiographies et de scanners.", href: "/tr/#products" },
     ],
     footText: "Nous faisons d'abord tourner l'architecture que nous recommandons sur nos propres produits.",
-    footLink: { label: "Produits", href: "/tr/products/" },
+    footLink: { label: "Parlons de nos produits", href: "/tr/contact/" },
   },
   mobile: {
     openLabel: "Menu",

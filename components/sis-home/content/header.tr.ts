@@ -1,7 +1,7 @@
 /**
  * Turkish copy for the site header (design H1 "Cam kapsül", approved 2026-10-12).
- * Paths stay on /tr/ and localizeHeader rewrites the prefix. YapiFin stays in the
- * source and is hidden until that product is live.
+ * Paths stay on /tr/ and localizeHeader rewrites the prefix. Products link to the
+ * home page section.
  */
 export type HeaderContent = {
   homeLabel: string;
@@ -50,13 +50,15 @@ export const headerTr: HeaderContent = {
     footLink: { label: "Tüm çözümler", href: "/tr/solutions/salesforce-crm/" },
   },
   products: {
-    navHref: "/tr/products/",
+    navHref: "/tr/#products",
     items: [
       { name: "NoraMedi", status: "Yayında", text: "Diş klinikleri ve klinik grupları için işletim platformu.", href: "https://noramedi.com/" },
-      { name: "YapiFin", status: "Kendi ürünümüz", text: "İnşaat şirketleri için proje bazlı gelir, gider ve bütçe takibi.", href: "/tr/products/yapifin/" },
+      { name: "NoraCRM", status: "Çok yakında", text: "Her sektörden satış ekibi için CRM.", href: "/tr/#products" },
+      { name: "NoraStok", status: "Çok yakında", text: "Depo, mağaza ve klinikler için stok ve tedarik yönetimi.", href: "/tr/#products" },
+      { name: "Nora PACS", status: "Çok yakında", text: "Röntgen ve tomografi görüntüleri için arşiv.", href: "/tr/#products" },
     ],
     footText: "Önerdiğimiz mimariyi önce kendi ürünlerimizde çalıştırıyoruz.",
-    footLink: { label: "Ürünler", href: "/tr/products/" },
+    footLink: { label: "Ürünleri konuşalım", href: "/tr/contact/" },
   },
   mobile: {
     openLabel: "Menü",

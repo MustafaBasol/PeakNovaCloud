@@ -31,12 +31,24 @@ export function sanitizeBlogHtml(html) {
   return sanitizeHtml(typeof html === 'string' ? html : '', OPTIONS)
 }
 
+const escapeHtml = (text) => String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+// Seeded posts store plain text in these blocks. They become HTML so no post loses its body.
+const TEXT_TAGS = { paragraph: 'p', heading: 'h2' }
+
 // Cleans every block of a blog's `content` array. Unknown block types are dropped.
 export function sanitizeBlogContent(content) {
   if (!Array.isArray(content)) return []
   const blocks = []
+  let run = null // consecutive text blocks share one html block, which keeps their spacing
   for (const block of content) {
     if (!block || typeof block !== 'object') continue
+    const tag = Object.hasOwn(TEXT_TAGS, block.type) ? TEXT_TAGS[block.type] : null
+    if (tag) {
+      if (!run) blocks.push(run = { type: 'html', html: '' })
+      run.html += `<${tag}>${escapeHtml(block.text)}</${tag}>`
+      continue
+    }
+    run = null
     if (block.type === 'html') {
       blocks.push({ type: 'html', html: sanitizeBlogHtml(block.html) })
     } else if (block.type === 'text') {

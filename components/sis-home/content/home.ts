@@ -20,7 +20,7 @@ function namesOwnProduct(value: string) {
   return /noramedi|yapifin/i.test(value);
 }
 
-/** Rewrite /tr/ prefixes. YapiFin stays hidden. NoraMedi stays hidden until SHOW_OWN_PRODUCTS. */
+/** Rewrite /tr/ prefixes. YapiFin stays hidden; other own products follow SHOW_OWN_PRODUCTS. */
 export function localizeHome(content: HomeContent, locale: string): HomeContent {
   const swap = (href: string) =>
     href.startsWith("https://") ? href : href.replace(/^\/tr(?=\/)/, `/${locale}`);

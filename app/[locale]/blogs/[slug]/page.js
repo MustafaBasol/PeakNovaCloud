@@ -9,6 +9,7 @@ import { Cta } from '@/components/sf-projects/SfShared'
 import { getBlog, getBlogs } from '@/libs/serverData'
 import { getSfProjects } from '@/libs/sfProjects'
 import { blogUi, formatDate, readingMinutes } from '@/libs/blogUi'
+import { sanitizeBlogContent } from '@/libs/blogContent'
 import { publicSrc } from '@/libs/imageSrc'
 import { getEntityId } from '@/libs/entityId'
 import JsonLd from '@/components/seo/JsonLd'
@@ -40,7 +41,7 @@ export default async function BlogPage({ params }) {
   const { ui: ctaUi } = getSfProjects(locale)
   const others = (await getBlogs(locale)).data.filter((b) => getEntityId(b) !== getEntityId(post)).slice(0, 3)
   const cover = publicSrc(post.coverImage)
-  const blocks = Array.isArray(post.content) ? post.content : []
+  const blocks = sanitizeBlogContent(post.content)
 
   return (
     <div>
@@ -68,7 +69,7 @@ export default async function BlogPage({ params }) {
             <div className="byline">
               <span>{ui.byline}</span><span aria-hidden="true">·</span>
               <span>{formatDate(post.createdAt, locale)}</span><span aria-hidden="true">·</span>
-              <span>{readingMinutes(post.content)} {ui.min}</span>
+              <span>{readingMinutes(blocks)} {ui.min}</span>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {cover ? <img className="hero" src={cover} alt={post.title} /> : null}

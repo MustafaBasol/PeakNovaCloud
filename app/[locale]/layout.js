@@ -5,6 +5,7 @@ import "./sis-404.css";
 import "./sis-patterns.css";
 import "./sis-motion.css";
 import "./sis-tech.css";
+import "./sis-corporate.css";
 import Header from "../../components/header/Header";
 import { InnerHeader } from "../../components/sis-home/components/InnerHeader";
 import { NextIntlClientProvider } from 'next-intl';
@@ -40,7 +41,7 @@ export default async function RootLayout({ children, params }) {
   // sections still use the legacy header.
   const section = pathname.split('/').filter(Boolean)[1] || '';
   const hasLegacyHeader = ['admin', 'dashboard'].includes(section);
-  const hasSiteHeader = ['about', 'blogs', 'contact', 'policy', 'projects'].includes(section)
+  const hasSiteHeader = ['about', 'blogs', 'contact', 'policy', 'kvkk', 'projects'].includes(section)
     || /^\/(en|fr|de|tr)\/solutions\/(salesforce-crm|ai-agents|ai-solutions|automation|custom-software|integrations|websites)\/?$/.test(pathname);
   // The language switcher keeps the visitor on the same solution page.
   const localeSection = section === 'solutions' ? pathname.split('/').filter(Boolean).slice(1).join('/') : section;

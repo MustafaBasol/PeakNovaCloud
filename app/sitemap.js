@@ -12,7 +12,7 @@ const entries = (path, langs) => langs.map((l) => ({
 }))
 
 export default async function sitemap() {
-  const fixed = ['', '/about', '/blogs', '/policy', '/projects', '/contact', '/solutions/salesforce-crm', ...SOLUTION_SLUGS.map((s) => `/solutions/${s}`)]
+  const fixed = ['', '/about', '/blogs', '/policy', '/kvkk', '/projects', '/contact', '/solutions/salesforce-crm', ...SOLUTION_SLUGS.map((s) => `/solutions/${s}`)]
   const cases = getSfProjects('en').items.map((c) => `/projects/${c.slug}`)
   const posts = (await Promise.all(LOCALES.map(async (l) => (await getBlogs(l)).data
     .filter((p) => p.slug)

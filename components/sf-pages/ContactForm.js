@@ -11,7 +11,7 @@ const FIELDS = [
   ['telefon', 'tele', 'tel', 'tel', 32],
 ]
 
-export default function ContactForm({ copy }) {
+export default function ContactForm({ copy, notice, noticeHref }) {
   const t = useTranslations('Form')
   const [data, setData] = useState(EMPTY)
   const [status, setStatus] = useState('idle')
@@ -51,6 +51,7 @@ export default function ContactForm({ copy }) {
         <span>{copy.message}</span>
         <textarea name="servis" rows={6} maxLength={4000} required value={data.servis} onChange={change} />
       </label>
+      <p className="wide notice">{notice[0]}<a href={noticeHref} target="_blank" rel="noopener">{notice[1]}</a>{notice[2]}</p>
       <div className="wide send">
         <button type="submit" className="btn" disabled={status === 'sending'}>{status === 'sending' ? copy.sending : copy.send}</button>
         <p role="status">

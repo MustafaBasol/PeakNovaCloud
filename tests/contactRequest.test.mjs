@@ -9,6 +9,7 @@ import {
   validateContact,
   verifyTurnstile,
   visitorIp,
+  smtpHost,
 } from '../libs/contactRequest.js'
 
 const valid = {
@@ -184,4 +185,10 @@ test('a valid submission keeps the existing success payload', async () => {
 test('escapeHtml covers ampersands before other entities', () => {
   assert.equal(escapeHtml(`&<>"'`), '&amp;&lt;&gt;&quot;&#39;')
 })
+})
+
+test('the mail server follows the mailbox unless it is set', () => {
+  assert.equal(smtpHost({ MAIL_USER: 'info@peaknovas.com' }), 'smtp.hostinger.com')
+  assert.equal(smtpHost({ MAIL_USER: 'someone@gmail.com' }), 'smtp.gmail.com')
+  assert.equal(smtpHost({ MAIL_USER: 'someone@gmail.com', SMTP_HOST: 'mail.example.com' }), 'mail.example.com')
 })
