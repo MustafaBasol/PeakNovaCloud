@@ -5,6 +5,7 @@ import "./sis-404.css";
 import "./sis-patterns.css";
 import "./sis-motion.css";
 import "./sis-tech.css";
+import "./sis-corporate.css";
 import Header from "../../components/header/Header";
 import { InnerHeader } from "../../components/sis-home/components/InnerHeader";
 import { NextIntlClientProvider } from 'next-intl';

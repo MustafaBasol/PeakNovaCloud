@@ -22,10 +22,12 @@ export default async function Footer() {
 
   return (
     <footer className={`pnf ${instrumentSans.className}`}>
-      <div className="pnf-wm" aria-hidden="true">PeakNova</div>
       <FooterWindow entries={[...solutions, ...pages]} t={t} serif={newsreader.className} />
       <div className="pnf-legal">
-        <span>© {new Date().getFullYear()} PeakNova</span>
+        <address className="pnf-co">
+          <b>© {new Date().getFullYear()} Peaknova Yazılım ve Bilgi Teknolojileri Ticaret Ltd. Şti.</b>
+          <span>Fikirtepe Mah. Rüzgar Sk. A1 Blok No: 44 A İç Kapı No: 18, Kadıköy / İstanbul</span>
+        </address>
         <Link href={`/${locale}/policy`}>{t.policy}</Link>
         {gaId() ? <CookieSettingsButton locale={locale} className="pnf-link" /> : null}
         <nav className="pnf-lang" aria-label={t.lang}>

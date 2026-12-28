@@ -20,7 +20,7 @@ function swapHref(href: string, locale: string) {
   return href.startsWith("https://") ? href : href.replace(/^\/tr(?=\/)/, `/${locale}`);
 }
 
-/** Rewrite /tr/ prefixes. YapiFin stays hidden. NoraMedi stays hidden until SHOW_OWN_PRODUCTS. */
+/** Rewrite /tr/ prefixes. YapiFin stays hidden; other own products follow SHOW_OWN_PRODUCTS. */
 export function localizeHeader(header: HeaderContent, locale: string): HeaderContent {
   const swap = (href: string) => swapHref(href, locale);
   const live = (href: string) =>

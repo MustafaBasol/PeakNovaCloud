@@ -97,14 +97,14 @@ export type HomeContent = {
 };
 
 export const homeTr: HomeContent = {
-  metaTitle: "PeakNova | AI Ajanları, Otomasyon ve Özel Yazılım",
+  metaTitle: "PeakNova | Özel Yazılım, CRM, Mobil Uygulama ve Yapay Zekâ",
   skipLink: "İçeriğe geç",
   navLabel: "Ana menü",
   localeLabel: "Dil",
   // Information architecture from the senior review brief (2026-10-11), section 5.
   nav: [
+    { label: "Ürünler", href: "/tr/#products" },
     { label: "Çözümler", href: "/tr/solutions/salesforce-crm/" },
-    { label: "Ürünler", href: "/tr/products/" },
     { label: "Çalışmalar", href: "/tr/projects/" },
     { label: "Blog", href: "/tr/blogs/" },
     { label: "Hakkımızda", href: "/tr/about/" },

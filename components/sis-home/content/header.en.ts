@@ -20,13 +20,15 @@ export const headerEn: HeaderContent = {
     footLink: { label: "All solutions", href: "/tr/solutions/salesforce-crm/" },
   },
   products: {
-    navHref: "/tr/products/",
+    navHref: "/tr/#products",
     items: [
       { name: "NoraMedi", status: "Live", text: "The operating platform for dental clinics and clinic groups.", href: "https://noramedi.com/" },
-      { name: "YapiFin", status: "Our product", text: "Project-based income, expense and budget tracking for construction companies.", href: "/tr/products/yapifin/" },
+      { name: "NoraCRM", status: "Our product", text: "A CRM for sales teams in any sector.", href: "/tr/#products" },
+      { name: "NoraStok", status: "Our product", text: "Stock and supply management for warehouses, shops and clinics.", href: "/tr/#products" },
+      { name: "Nora PACS", status: "Coming soon", text: "An archive for X-ray and CT images.", href: "/tr/#products" },
     ],
     footText: "We run the architecture we recommend on our own products first.",
-    footLink: { label: "Products", href: "/tr/products/" },
+    footLink: { label: "Talk to us about products", href: "/tr/contact/" },
   },
   mobile: {
     openLabel: "Menu",

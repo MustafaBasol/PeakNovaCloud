@@ -2,8 +2,14 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import CookieSettingsButton from '@/components/analytics/CookieSettingsButton';
 import { gaId } from '@/libs/analytics';
+import { staticSeo } from '@/libs/seo';
 import Footer from '@/components/footer/Footer';
 import '@/components/sf-projects/sf-projects.css';
+
+export async function generateMetadata({ params }) {
+  const { locale } = await params;
+  return staticSeo(locale, 'policy', '/policy');
+}
 
 export default async function PrivacyPolicy() {
   const t = await getTranslations('PrivacyPolicy');

@@ -2,13 +2,13 @@ import type { HomeContent } from "./home.tr";
 
 /** English source copy. Paths stay on /tr/ and localizeHome rewrites the prefix. */
 export const homeEn: HomeContent = {
-  metaTitle: "PeakNova | AI Agents, Automation & Custom Software",
+  metaTitle: "PeakNova | Custom Software, CRM, Mobile Apps and AI",
   skipLink: "Skip to content",
   navLabel: "Main menu",
   localeLabel: "Language",
   nav: [
+    { label: "Products", href: "/tr/#products" },
     { label: "Solutions", href: "/tr/solutions/salesforce-crm/" },
-    { label: "Products", href: "/tr/products/" },
     { label: "Work", href: "/tr/projects/" },
     { label: "Blog", href: "/tr/blogs/" },
     { label: "About", href: "/tr/about/" },

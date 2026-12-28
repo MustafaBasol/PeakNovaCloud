@@ -272,7 +272,7 @@ export function SiteHeader({ content, homeHref, locale, logoSrc = "/brand/logo-h
           <div className="pn-hdr__mega pn-hdr__mega--narrow pn-hdr__glass" id={megaId("products")} data-show={open === "products" || undefined} onKeyDown={onMegaKey("products")}>
             <ul className="pn-hdr__prods">
               {header.products.items.map((p) => (
-                <li key={p.href}>
+                <li key={p.name}>
                   <a className="pn-hdr__prod" href={p.href} aria-current={isCurrent(p.href)}>
                     <small>{p.status}</small>
                     <b className="pn-serif">{p.name}</b>

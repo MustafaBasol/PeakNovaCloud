@@ -1,0 +1,112 @@
+/* Corporate home page (CorporateHome.tsx). Colours come from sis.css. */
+.pnc { font-size: 17px; line-height: 1.6; overflow-x: clip; }
+.pnc p, .pnc ul, .pnc dl, .pnc dd, .pnc h1, .pnc h2, .pnc h3 { margin: 0; padding: 0; }
+.pnc ul { list-style: none; }
+.pnc h1, .pnc h2, .pnc h3 { text-wrap: balance; }
+.pnc [id] { scroll-margin-top: 90px; }
+.pnc-wrap { max-width: 1280px; margin: 0 auto; padding-left: var(--pn-gutter); padding-right: var(--pn-gutter); }
+.pnc-pad { padding-top: clamp(80px, 9vw, 136px); padding-bottom: clamp(80px, 9vw, 136px); }
+.pnc-h2 { font-weight: 300; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.06; letter-spacing: -0.02em; }
+.pnc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; margin-bottom: 48px; }
+.pnc-head > p { max-width: 420px; color: var(--pn-muted); }
+.pnc-head > :first-child { max-width: 720px; }
+.pnc-head > div > p { margin-top: 18px; max-width: 560px; color: var(--pn-muted); }
+.pnc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pn-page .pnc-link { color: var(--pn-blue); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.pn-page .pnc-link:hover { text-decoration-thickness: 2px; }
+.pn-page .pnc-link--quiet { color: var(--pn-muted); font-weight: 400; font-size: 16px; }
+.pn-page .pnc-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 999px; background: var(--pn-blue); color: #fff; font-weight: 500; transition: background-color 160ms ease; }
+.pn-page .pnc-btn:hover { background: #0e3f78; color: #fff; }
+.pn-page .pnc-btn--light, .pn-page .pnc-btn--light:hover { background: #fff; color: var(--pn-ink); }
+
+/* Hero: one summit per product */
+.pnc-hero { padding-top: clamp(40px, 6vw, 88px); }
+.pnc-hero__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px 64px; }
+.pnc-hero h1 { flex: 1 1 560px; max-width: 780px; font-weight: 300; font-size: clamp(42px, 6.2vw, 88px); line-height: 1.02; letter-spacing: -0.025em; }
+.pnc-hero__side { flex: 1 1 320px; max-width: 420px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.pnc-hero__side p { font-size: 19px; line-height: 1.55; color: var(--pn-muted); }
+.pnc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.pnc .pnc-peaks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(48px, 6vw, 88px); text-align: center; }
+.pnc .pnc-peaks a { display: block; padding: 0 8px 14px; }
+.pnc-peaks strong { display: block; font-weight: 400; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.2; }
+.pnc-peaks span { font-size: 15px; color: var(--pn-muted); }
+.pnc-range { display: block; width: 100%; height: clamp(120px, 28vw, 400px); margin-bottom: -2px; }
+.pnc-range__leaders { fill: none; stroke: var(--pn-ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+/* Products */
+.pnc-products { position: relative; background: var(--pn-blue); color: #fff; padding: clamp(40px, 5vw, 72px) 0 clamp(80px, 9vw, 128px); }
+.pnc-products .pnc-head > p, .pnc-products li div { color: #e3ecf7; }
+.pnc-products li { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr; gap: 20px 48px; padding: 36px 0; border-top: 1px solid #6e9bd0; }
+.pnc-products li:last-child { border-bottom: 1px solid #6e9bd0; }
+.pnc-products h3 { font-weight: 400; font-size: 40px; line-height: 1.1; }
+.pnc-products li > p { font-size: 19px; line-height: 1.5; }
+.pnc-products li div { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.pn-page .pnc-products .pnc-link, .pnc-products li div strong { color: #fff; }
+.pnc-products li div strong { font-weight: 600; }
+.pn-page .pnc-products :focus-visible, .pn-page .pnc-cta :focus-visible { outline-color: #fff; }
+
+/* Solution picker */
+.pnc-pick { display: grid; grid-template-columns: 1fr 1.5fr; gap: 32px 72px; align-items: start; }
+.pnc-pick__list { display: flex; flex-direction: column; }
+.pnc-pick__list button { min-height: 54px; padding: 12px 0; text-align: left; font: inherit; font-size: 21px; line-height: 1.3; color: var(--pn-ink); background: none; border: 0; border-bottom: 1px solid var(--pn-haze-2); cursor: pointer; }
+.pnc-pick__list button:hover { color: var(--pn-blue); }
+.pnc-pick__list button[aria-pressed="true"] { color: var(--pn-blue); font-weight: 600; }
+.pnc-pick__panel { min-height: 452px; padding: clamp(28px, 4vw, 56px); border-radius: 20px; background: var(--pn-mist); display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.pnc-pick__panel h3 { font-weight: 400; font-size: clamp(28px, 3vw, 40px); line-height: 1.15; }
+.pnc-pick__panel p { font-size: 19px; line-height: 1.55; color: var(--pn-muted); }
+.pnc-pick__panel ul { width: 100%; }
+.pnc-pick__panel li { padding: 10px 0; border-top: 1px solid #cbd6e4; }
+
+/* Websites */
+.pnc-sites { background: var(--pn-mist); }
+.pnc-toggle { display: flex; flex-wrap: wrap; gap: 8px; }
+.pnc-toggle button { min-height: 46px; padding: 0 22px; border: 1px solid var(--pn-blue); border-radius: 999px; font: inherit; font-size: 16px; font-weight: 500; color: var(--pn-blue); background: none; cursor: pointer; }
+.pnc-toggle button[aria-pressed="true"] { background: var(--pn-blue); color: #fff; }
+.pnc-gallery { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }
+.pnc-gallery li:first-child { grid-row: span 2; }
+.pnc-gallery img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.pnc-gallery a > span { display: block; padding-top: 10px; font-weight: 500; }
+.pnc .pnc-note { margin-top: 28px; font-size: 15px; color: var(--pn-muted); }
+
+/* Client work */
+.pnc-work { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+.pnc-work article { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.pnc-work span { font-size: 15px; color: var(--pn-muted); }
+.pnc-work h3 { font-weight: 400; font-size: 28px; line-height: 1.2; }
+.pnc-work p { color: var(--pn-muted); }
+
+/* Company and certificates */
+.pnc-company { padding-bottom: clamp(80px, 9vw, 136px); }
+.pnc-company__grid { padding-top: clamp(48px, 6vw, 88px); border-top: 1px solid var(--pn-haze-3); display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px 96px; }
+.pnc-company__grid > div { display: flex; flex-direction: column; gap: 22px; color: var(--pn-muted); }
+.pnc-company .pnc-h2 { color: var(--pn-ink); font-size: clamp(34px, 4vw, 54px); }
+.pnc-company__lead { font-size: 19px; line-height: 1.55; }
+.pnc-company dl { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 48px; align-content: start; }
+.pnc-company dt { font-weight: 600; font-size: 19px; }
+.pnc-company dd { padding-top: 8px; color: var(--pn-muted); }
+.pnc .pnc-certs { margin-top: clamp(48px, 5vw, 72px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--pn-haze-2); border-radius: 20px; }
+.pnc-certs li { display: flex; align-items: center; gap: 20px; padding: 28px; }
+.pnc-certs li + li { border-left: 1px solid var(--pn-haze-2); }
+.pnc-certs svg { flex: none; }
+.pnc-certs span { font-size: 16px; line-height: 1.45; color: var(--pn-muted); }
+.pnc-certs strong { display: block; font-size: 18px; font-weight: 600; color: var(--pn-ink); }
+
+/* Closing call */
+.pnc-cta { background: var(--pn-ink); color: #fff; }
+.pnc-cta .pnc-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px 64px; padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(72px, 8vw, 120px); }
+.pnc-cta h2 { flex: 1 1 520px; max-width: 760px; font-weight: 300; font-size: clamp(38px, 5.4vw, 76px); line-height: 1.04; letter-spacing: -0.02em; }
+
+@media (max-width: 900px) {
+  .pnc-products li, .pnc-pick, .pnc-company__grid, .pnc-gallery, .pnc-work, .pnc .pnc-certs { grid-template-columns: minmax(0, 1fr); }
+  .pnc-gallery li:first-child { grid-row: auto; }
+  .pnc-certs li + li { border-left: 0; border-top: 1px solid var(--pn-haze-2); }
+  .pnc-hero h1, .pnc-hero__side { flex-basis: 100%; }
+  .pnc-pick__panel { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .pnc-wrap { padding-left: 20px; padding-right: 20px; }
+  .pnc .pnc-peaks { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+  .pnc-range__leaders { display: none; }
+  .pnc-company dl { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .pnc-products h3 { font-size: 34px; }
+}

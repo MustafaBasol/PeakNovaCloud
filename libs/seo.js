@@ -24,6 +24,12 @@ export function withSeo(locale, path, meta, { langs = LOCALES, type = 'website',
 
 // Search text of the fixed pages; one message across the site: AI, automation, software and Salesforce.
 const PAGES = {
+  policy: {
+    tr: { title: 'Gizlilik Politikası | PeakNova', description: 'PeakNova sitesinde hangi bilgilerin toplandığı, nasıl kullanıldığı ve çerez tercihleriniz.' },
+    en: { title: 'Privacy Policy | PeakNova', description: 'What information the PeakNova website collects, how it is used and your cookie choices.' },
+    fr: { title: 'Politique de confidentialité | PeakNova', description: 'Les informations collectées par le site PeakNova, leur utilisation et vos choix de cookies.' },
+    de: { title: 'Datenschutzerklärung | PeakNova', description: 'Welche Daten die PeakNova-Website erhebt, wie sie genutzt werden und Ihre Cookie-Einstellungen.' },
+  },
   projects: {
     tr: { title: 'Çalışmalar: Salesforce, AI Ajanı ve Otomasyon Projeleri | PeakNova', description: 'Salesforce CRM, Agentforce AI ajanları, süreç otomasyonu ve özel yazılım çalışmalarımız. Her vaka sorunu, yaklaşımı ve mimarisiyle anlatılır.' },
     en: { title: 'Work: Salesforce, AI Agent and Automation Projects | PeakNova', description: 'Our Salesforce CRM, Agentforce AI agent, process automation and custom software work. Each case explains the problem, approach and architecture.' },
@@ -74,10 +80,12 @@ export function organizationLd(locale) {
         '@type': 'Organization',
         '@id': `${SITE_URL}/#organization`,
         name: 'PeakNova',
+        legalName: 'Peaknova Yazılım ve Bilgi Teknolojileri Ticaret Limited Şirketi',
+        address: { '@type': 'PostalAddress', streetAddress: 'Fikirtepe Mah. Rüzgar Sk. A1 Blok No: 44 A İç Kapı No: 18', addressLocality: 'Kadıköy', addressRegion: 'İstanbul', addressCountry: 'TR' },
         url: SITE_URL,
         logo: `${SITE_URL}/logo.png`,
         email: 'info@peaknovas.com',
-        knowsAbout: ['AI agents', 'Process automation', 'Custom software development', 'SaaS', 'Salesforce', 'CRM integration', 'Agentforce', 'Data integration'],
+        knowsAbout: ['Mobile app development', 'Accounting software', 'Website development', 'AI agents', 'Process automation', 'Custom software development', 'SaaS', 'Salesforce', 'CRM integration', 'Agentforce', 'Data integration'],
       },
       { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'PeakNova', url: SITE_URL, inLanguage: locale, publisher: { '@id': `${SITE_URL}/#organization` } },
     ],

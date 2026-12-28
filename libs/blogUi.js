@@ -27,7 +27,7 @@ export function blogUi(locale) {
 
 export function readingMinutes(content) {
   const text = (Array.isArray(content) ? content : [])
-    .map((b) => `${b?.html || ''} ${b?.content || ''} ${b?.title || ''}`)
+    .map((b) => `${b?.html || ''} ${b?.text || ''} ${b?.content || ''} ${b?.title || ''}`)
     .join(' ')
     .replace(/<[^>]*>/g, ' ')
   const words = text.split(/\s+/).filter(Boolean).length

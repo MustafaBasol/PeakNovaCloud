@@ -103,8 +103,8 @@ const PAGE_CONTENT = {
       description: 'Share your current situation, objectives and constraints. PeakNova will review the request and arrange an initial conversation to understand the business process, Salesforce scope, integrations and expected next steps.',
     },
     'about-hero': {
-      title: 'Salesforce expertise focused on how the business actually operates',
-      description: 'PeakNova helps organisations turn Salesforce into a dependable part of daily operations. Our work connects business-process analysis, CRM architecture, automation, integration and ongoing improvement so the platform supports the teams using it — not only the project plan that created it. PeakNova is a Salesforce Provisional Consulting Partner, helping organisations implement, improve and integrate Salesforce around real operational requirements.',
+      title: 'Software, AI and CRM from one team',
+      description: 'PeakNova develops its own products, NoraMedi, NoraCRM, NoraStok and Nora PACS, and writes custom software for companies. We build CRM and accounting systems, mobile apps, AI agents, integrations and corporate websites. We are also a Salesforce partner.',
       buttonText: 'Talk to PeakNova',
       image: 'illustrations/discovery-to-delivery.svg',
     },
@@ -211,8 +211,8 @@ const PAGE_CONTENT = {
       description: 'Mevcut durumunuzu, hedeflerinizi ve kısıtlarınızı paylaşın. PeakNova talebi inceleyecek ve iş süreci, Salesforce kapsamı, entegrasyonlar ve beklenen sonraki adımları anlamak için bir ilk görüşme planlayacaktır.',
     },
     'about-hero': {
-      title: 'İşletmenin gerçekte nasıl çalıştığına odaklanan Salesforce uzmanlığı',
-      description: 'PeakNova, Salesforce\'u günlük operasyonların güvenilir bir parçası haline getirmenize yardımcı olur. Çalışmalarımız iş süreci analizini, CRM mimarisini, otomasyonu, entegrasyonu ve sürekli geliştirmeyi bir araya getirir; böylece platform yalnızca onu kuran proje planını değil, onu kullanan ekipleri de destekler. PeakNova, kuruluşların gerçek operasyonel ihtiyaçları etrafında Salesforce\'u kurmasına, geliştirmesine ve entegre etmesine yardımcı olan bir Salesforce Geçici (Provisional) Danışmanlık Ortağı\'dır.',
+      title: 'Yazılım, yapay zekâ ve CRM tek ekipte',
+      description: 'PeakNova; NoraMedi, NoraCRM, NoraStok ve Nora PACS ürünlerini geliştirir, firmalara özel yazılım yazar. CRM ve muhasebe sistemleri, mobil uygulamalar, yapay zekâ ajanları, entegrasyonlar ve kurumsal web siteleri kurarız. Aynı zamanda Salesforce iş ortağıyız.',
       buttonText: 'PeakNova ile görüşün',
       image: 'illustrations/discovery-to-delivery.svg',
     },
@@ -319,8 +319,8 @@ const PAGE_CONTENT = {
       description: 'Partagez votre situation actuelle, vos objectifs et vos contraintes. PeakNova examinera la demande et organisera un premier échange pour comprendre le processus métier, le périmètre Salesforce, les intégrations et les prochaines étapes attendues.',
     },
     'about-hero': {
-      title: 'Une expertise Salesforce centrée sur le fonctionnement réel de l\'entreprise',
-      description: 'PeakNova aide les organisations à faire de Salesforce un pilier fiable de leurs opérations quotidiennes. Notre travail relie l\'analyse des processus métiers, l\'architecture CRM, l\'automatisation, l\'intégration et l\'amélioration continue, afin que la plateforme serve les équipes qui l\'utilisent — et pas seulement le plan de projet qui l\'a créée. PeakNova est un partenaire de conseil Salesforce en statut provisoire (Provisional Consulting Partner), qui aide les organisations à implémenter, améliorer et intégrer Salesforce autour de besoins opérationnels réels.',
+      title: 'Logiciel, IA et CRM dans une seule équipe',
+      description: 'PeakNova développe ses propres produits, NoraMedi, NoraCRM, NoraStok et Nora PACS, et écrit des logiciels sur mesure. Nous construisons des CRM, des outils de gestion financière, des applications mobiles, des agents IA, des intégrations et des sites d’entreprise. Nous sommes aussi partenaire Salesforce.',
       buttonText: 'Contacter PeakNova',
       image: 'illustrations/discovery-to-delivery.svg',
     },
@@ -396,19 +396,19 @@ const PAGE_CONTENT = {
 // ---------------------------------------------------------------------------
 const ABOUT_ITEMS = {
   en: [
-    { title: 'Our purpose', description: 'Salesforce can become one of the most valuable operating platforms in a company, but only when technology decisions reflect real workflows, responsibilities and customer journeys. PeakNova exists to close the gap between platform capability and day-to-day execution.' },
-    { title: 'Our approach', description: 'We begin with the operation rather than the feature list. We identify what users need to accomplish, where information is created, how decisions are made, which systems must exchange data and where control is required. The Salesforce solution is then designed around those findings.' },
-    { title: 'Our commitment', description: 'We aim to leave clients with a Salesforce environment that is clearer, more stable and easier to evolve. That means avoiding unnecessary complexity, documenting important decisions and continuing to support optimisation after initial delivery.' },
+    { title: 'Our purpose', description: 'Software should follow how a company works, not the other way round. We exist to close the gap between what a system can do and what the team does every day.' },
+    { title: 'Our approach', description: 'We start with the operation, not a feature list: who does what, where information is created, how decisions are made and where control is needed. Then we choose the right tool or write it ourselves.' },
+    { title: 'Our commitment', description: 'We leave clients with a system that is clear, stable and easy to develop further. We avoid needless complexity, document important decisions and stay after launch.' },
   ],
   tr: [
-    { title: 'Amacımız', description: 'Salesforce, bir şirketteki en değerli işletim platformlarından biri haline gelebilir, ancak yalnızca teknoloji kararları gerçek iş akışlarını, sorumlulukları ve müşteri yolculuklarını yansıttığında. PeakNova, platform kapasitesi ile günlük yürütme arasındaki farkı kapatmak için var.' },
-    { title: 'Yaklaşımımız', description: 'Özellik listesiyle değil, operasyonla başlarız. Kullanıcıların neyi başarması gerektiğini, bilginin nerede oluştuğunu, kararların nasıl alındığını, hangi sistemlerin veri alışverişi yapması gerektiğini ve nerede kontrol gerektiğini belirleriz. Salesforce çözümü bu bulgular etrafında tasarlanır.' },
-    { title: 'Taahhüdümüz', description: 'Müşterilere daha net, daha stabil ve geliştirilmesi daha kolay bir Salesforce ortamı bırakmayı hedefliyoruz. Bu; gereksiz karmaşıklıktan kaçınmak, önemli kararları belgelemek ve ilk teslimattan sonra da optimizasyonu desteklemeye devam etmek anlamına gelir.' },
+    { title: 'Amacımız', description: 'Yazılım şirketin çalışma biçimine uymalı, şirket yazılıma değil. Bir sistemin yapabildikleri ile ekibin her gün yaptığı iş arasındaki farkı kapatmak için varız.' },
+    { title: 'Yaklaşımımız', description: 'Özellik listesiyle değil, işin kendisiyle başlarız: kim ne yapıyor, bilgi nerede oluşuyor, karar nasıl veriliyor, nerede kontrol gerekiyor? Sonra doğru aracı seçer ya da kendimiz yazarız.' },
+    { title: 'Taahhüdümüz', description: 'Müşteriye anlaşılır, sağlam ve kolay geliştirilen bir sistem bırakırız. Gereksiz karmaşıklıktan kaçınır, önemli kararları belgeler ve yayından sonra da yanınızda oluruz.' },
   ],
   fr: [
-    { title: 'Notre raison d\'être', description: 'Salesforce peut devenir l\'une des plateformes opérationnelles les plus précieuses d\'une entreprise, mais seulement lorsque les décisions technologiques reflètent les flux de travail réels, les responsabilités et les parcours clients. PeakNova existe pour combler l\'écart entre le potentiel de la plateforme et son exécution quotidienne.' },
-    { title: 'Notre approche', description: 'Nous partons de l\'activité plutôt que de la liste de fonctionnalités. Nous identifions ce que les utilisateurs doivent accomplir, où l\'information est créée, comment les décisions sont prises, quels systèmes doivent échanger des données et où un contrôle est nécessaire. La solution Salesforce est ensuite conçue à partir de ces constats.' },
-    { title: 'Notre engagement', description: 'Nous visons à laisser aux clients un environnement Salesforce plus clair, plus stable et plus facile à faire évoluer. Cela signifie éviter la complexité inutile, documenter les décisions importantes et continuer à accompagner l\'optimisation après la livraison initiale.' },
+    { title: 'Notre raison d\'être', description: 'Le logiciel doit suivre la façon de travailler de l’entreprise, et non l’inverse. Nous comblons l’écart entre ce qu’un système permet et ce que l’équipe fait chaque jour.' },
+    { title: 'Notre approche', description: 'Nous partons du travail réel, pas d’une liste de fonctions : qui fait quoi, où naît l’information, comment se prennent les décisions, où faut-il un contrôle ? Ensuite, nous choisissons le bon outil ou nous l’écrivons.' },
+    { title: 'Notre engagement', description: 'Nous laissons un système clair, stable et facile à faire évoluer. Nous évitons la complexité inutile, documentons les décisions importantes et restons présents après le lancement.' },
   ],
 }
 
@@ -587,9 +587,11 @@ const SEO = {
 }
 
 // ---------------------------------------------------------------------------
-// Blog posts (unchanged from the existing baseline — not covered by the
-// approved-copy brief, kept as-is to avoid inventing new editorial content)
+// Blog posts. Turkish bodies live in blogBodies.tr.js; English and French keep
+// the short baseline text.
 // ---------------------------------------------------------------------------
+const TR_BLOG_BODIES = require('./blogBodies.tr')
+
 const BLOGS = {
   en: [
     {
@@ -634,35 +636,21 @@ const BLOGS = {
       title: 'Salesforce Projeleri Neden Başarısız Olur (ve Nasıl Önlenir)',
       summary: 'Devreye almadan sonra Salesforce kurulumlarının duraksamasının en yaygın nedenleri — ve gerçekten işe yarayan çözümler.',
       coverImage: 'action.jpg',
-      content: [
-        { type: 'paragraph', text: 'Başarısız Salesforce projelerinin çoğu platformun değil, sürecin başarısızlığıdır. Ekipler, insanların gerçekte nasıl satış yaptığına, destek verdiğine veya pazarlama yaptığına göre değil, teorik bir ideale göre Salesforce\'u yapılandırır.' },
-        { type: 'heading', text: 'Yapılandırmayla değil keşifle başlayın' },
-        { type: 'paragraph', text: 'Setup\'ı açmadan önce mevcut sürecinizi baştan sona haritalandırın. Her alan, otomasyon ve sayfa düzeni bugün birinin attığı gerçek bir adıma dayanmalıdır.' },
-        { type: 'heading', text: 'Benimseme bir tasarım sorunudur' },
-        { type: 'paragraph', text: 'Ekibiniz işini yapmak için Salesforce\'tan çıkmak zorunda kalıyorsa, çıkacaktır. Çözüm nadiren daha fazla eğitimdir — genellikle daha basit, daha hızlı kullanılan bir yapılandırmadır.' },
-      ],
+      content: [{ type: 'html', html: TR_BLOG_BODIES['salesforce-projeleri-neden-basarisiz-olur'] }],
     },
     {
       slug: 'sales-cloud-mi-service-cloud-mu',
       title: 'Sales Cloud mu, Service Cloud mu: Önce Hangisine İhtiyacınız Var?',
       summary: 'Sales Cloud, Service Cloud veya ikisiyle birlikte başlamanın ne zaman doğru olduğuna dair pratik bir rehber.',
       coverImage: 'about-action.jpg',
-      content: [
-        { type: 'paragraph', text: 'Sales Cloud ve Service Cloud aynı veri modelini paylaşır, ancak farklı sorunları çözerler — biri pipeline etrafında, diğeri vaka çözümü etrafında kuruludur.' },
-        { type: 'heading', text: 'Sorunun olduğu yerden başlayın' },
-        { type: 'paragraph', text: 'Satış ekibiniz anlaşmaları Excel\'de takip ediyorsa Sales Cloud ile başlayın. Destek talepleri e-posta ve bir helpdesk aracına dağılmışsa önce Service Cloud gelir.' },
-      ],
+      content: [{ type: 'html', html: TR_BLOG_BODIES['sales-cloud-mi-service-cloud-mu'] }],
     },
     {
       slug: 'salesforcede-einstein-ai-ile-baslangic',
       title: 'Salesforce\'ta Einstein AI\'a Başlangıç',
       summary: 'Einstein AI kutudan çıktığında gerçekte ne yapar ve en hızlı nerede değer sağlar.',
       coverImage: 'info-two.jpg',
-      content: [
-        { type: 'paragraph', text: 'Einstein AI tek bir özellik değildir — Sales, Service ve Marketing Cloud üzerine katmanlanmış bir dizi öngörücü ve üretken yetenektir.' },
-        { type: 'heading', text: 'Nereden başlamalı' },
-        { type: 'paragraph', text: 'Üretken kullanım senaryolarına geçmeden önce potansiyel müşteri puanlama ve vaka sınıflandırması genellikle en hızlı ve ölçülebilir kazanımları sağlar.' },
-      ],
+      content: [{ type: 'html', html: TR_BLOG_BODIES['salesforcede-einstein-ai-ile-baslangic'] }],
     },
   ],
   fr: [
